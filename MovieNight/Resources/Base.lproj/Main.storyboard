@@ -42,35 +42,13 @@
             </objects>
             <point key="canvasLocation" x="-700" y="0.0"/>
         </scene>
-        <!--Home-->
+        <!--Home Reference-->
         <scene sceneID="hHS-01-001">
             <objects>
-                <viewController id="hVC-01-001" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="hVw-01-001">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <viewLayoutGuide key="safeArea" id="hSA-01-001"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                    </view>
-                    <navigationItem key="navigationItem" title="Home" id="hNI-01-001">
-                        <barButtonItem key="rightBarButtonItem" systemItem="search" id="hSB-01-001">
-                            <connections>
-                                <segue destination="sRf-01-001" kind="show" id="hSS-01-001"/>
-                            </connections>
-                        </barButtonItem>
-                    </navigationItem>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="hF2-01-001" sceneMemberID="firstResponder"/>
+                <viewControllerPlaceholder storyboardName="Home" id="hVC-01-001" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="hF2-01-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="0.0" y="0.0"/>
-        </scene>
-        <!--Search Reference-->
-        <scene sceneID="sRS-01-001">
-            <objects>
-                <viewControllerPlaceholder storyboardName="Search" referencedIdentifier="SearchViewController" id="sRf-01-001" sceneMemberID="viewController"/>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="hF3-01-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="600" y="0.0"/>
         </scene>
         <!--Rooms Reference-->
         <scene sceneID="rRS-01-002">

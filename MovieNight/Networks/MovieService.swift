@@ -2,6 +2,7 @@ import Foundation
 
 protocol MovieServicing {
     func searchMovies(query: String, completion: @escaping (Result<[Movie], Error>) -> Void)
+    func fetchPopularMovies(completion: @escaping (Result<[Movie], Error>) -> Void)
 }
 
 struct TMDBMovieService: MovieServicing {
@@ -15,6 +16,10 @@ struct TMDBMovieService: MovieServicing {
         fetchMovies(path: "/search/movie",
                     queryItems: [URLQueryItem(name: "query", value: query)],
                     completion: completion)
+    }
+
+    func fetchPopularMovies(completion: @escaping (Result<[Movie], Error>) -> Void) {
+        fetchMovies(path: "/movie/popular", queryItems: [], completion: completion)
     }
 
     private func fetchMovies(path: String,

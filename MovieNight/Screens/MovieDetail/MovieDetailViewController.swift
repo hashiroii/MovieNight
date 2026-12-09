@@ -46,15 +46,11 @@ final class MovieDetailViewController: UIViewController {
         yourReviewLabel.isHidden = false
     }
 
-    // MARK: - Actions
-
     @IBAction private func addToRoomTapped(_ sender: UIButton) {
         let modal = CreateRoomViewController.makeModal(movieTitle: movie.title, delegate: self)
         present(modal, animated: true)
     }
 }
-
-// MARK: - RoomCreationDelegate
 
 extension MovieDetailViewController: RoomCreationDelegate {
 

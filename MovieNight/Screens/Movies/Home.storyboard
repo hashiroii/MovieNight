@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="hVC-02-001">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="hSc-02-001">
+            <objects>
+                <viewController storyboardIdentifier="HomeViewController" id="hVC-02-001" customClass="HomeViewController" customModule="MovieNight" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="hVw-02-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="hCV-02-001">
+                                <rect key="frame" x="0.0" y="103" width="393" height="749"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="16" minimumInteritemSpacing="16" id="hFL-02-001">
+                                    <size key="itemSize" width="160" height="300"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="16" minY="16" maxX="16" maxY="16"/>
+                                </collectionViewFlowLayout>
+                                <cells>
+                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="MovieGridCell" id="hCC-02-001" customClass="MovieGridCell" customModule="MovieNight" customModuleProvider="target">
+                                        <rect key="frame" x="16" y="16" width="160" height="300"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="hCT-02-001">
+                                            <rect key="frame" x="0.0" y="0.0" width="160" height="300"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="film" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="hPI-02-001" userLabel="Poster Image View">
+                                                    <rect key="frame" x="0.0" y="0.0" width="160" height="240"/>
+                                                    <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                                    <color key="tintColor" systemColor="tertiaryLabelColor"/>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                            <integer key="value" value="12"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                    </userDefinedRuntimeAttributes>
+                                                </imageView>
+                                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="hTS-02-001" userLabel="Text Stack">
+                                                    <rect key="frame" x="0.0" y="248" width="160" height="40"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Movie title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hTL-02-001" userLabel="Title Label">
+                                                            <rect key="frame" x="0.0" y="0.0" width="160" height="20.333333333333332"/>
+                                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
+                                                            <color key="textColor" systemColor="labelColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="2024 · 7.5" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hML-02-001" userLabel="Meta Label">
+                                                            <rect key="frame" x="0.0" y="22.333333333333314" width="160" height="17.666666666666668"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                </stackView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="hPI-02-001" firstAttribute="top" secondItem="hCT-02-001" secondAttribute="top" id="hK1-02-001"/>
+                                                <constraint firstItem="hPI-02-001" firstAttribute="leading" secondItem="hCT-02-001" secondAttribute="leading" id="hK2-02-001"/>
+                                                <constraint firstAttribute="trailing" secondItem="hPI-02-001" secondAttribute="trailing" id="hK3-02-001"/>
+                                                <constraint firstItem="hPI-02-001" firstAttribute="height" secondItem="hPI-02-001" secondAttribute="width" multiplier="1.5" id="hK4-02-001"/>
+                                                <constraint firstItem="hTS-02-001" firstAttribute="top" secondItem="hPI-02-001" secondAttribute="bottom" constant="8" id="hK5-02-001"/>
+                                                <constraint firstItem="hTS-02-001" firstAttribute="leading" secondItem="hCT-02-001" secondAttribute="leading" id="hK6-02-001"/>
+                                                <constraint firstAttribute="trailing" secondItem="hTS-02-001" secondAttribute="trailing" id="hK7-02-001"/>
+                                            </constraints>
+                                        </collectionViewCellContentView>
+                                        <connections>
+                                            <outlet property="metaLabel" destination="hML-02-001" id="hO1-02-001"/>
+                                            <outlet property="posterImageView" destination="hPI-02-001" id="hO2-02-001"/>
+                                            <outlet property="titleLabel" destination="hTL-02-001" id="hO3-02-001"/>
+                                        </connections>
+                                    </collectionViewCell>
+                                </cells>
+                            </collectionView>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="hAI-02-001">
+                                <rect key="frame" x="178" y="407" width="37" height="37"/>
+                            </activityIndicatorView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="hSA-02-001"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="hCV-02-001" firstAttribute="top" secondItem="hSA-02-001" secondAttribute="top" id="hM1-02-001"/>
+                            <constraint firstItem="hCV-02-001" firstAttribute="leading" secondItem="hSA-02-001" secondAttribute="leading" id="hM2-02-001"/>
+                            <constraint firstItem="hSA-02-001" firstAttribute="trailing" secondItem="hCV-02-001" secondAttribute="trailing" id="hM3-02-001"/>
+                            <constraint firstAttribute="bottom" secondItem="hCV-02-001" secondAttribute="bottom" id="hM4-02-001"/>
+                            <constraint firstItem="hAI-02-001" firstAttribute="centerX" secondItem="hVw-02-001" secondAttribute="centerX" id="hM5-02-001"/>
+                            <constraint firstItem="hAI-02-001" firstAttribute="centerY" secondItem="hVw-02-001" secondAttribute="centerY" id="hM6-02-001"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Popular" id="hNI-02-001">
+                        <barButtonItem key="rightBarButtonItem" systemItem="search" id="hSB-02-001">
+                            <connections>
+                                <action selector="searchTapped:" destination="hVC-02-001" id="hAS-02-001"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="collectionView" destination="hCV-02-001" id="hX1-02-001"/>
+                        <outlet property="loadingIndicator" destination="hAI-02-001" id="hX2-02-001"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="hFR-02-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="film" catalog="system" width="128" height="93"/>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondarySystemBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="tertiaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.29803921568627451" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>
