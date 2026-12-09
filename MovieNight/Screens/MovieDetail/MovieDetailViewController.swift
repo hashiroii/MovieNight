@@ -47,10 +47,6 @@ extension MovieDetailViewController: RoomCreationDelegate {
         }
     }
 
-    func createRoomViewControllerDidCancel(_ controller: CreateRoomViewController) {
-        dismiss(animated: true)
-    }
-
     private func showRoomCreated(_ room: Room) {
         let alert = UIAlertController(title: "Room created",
                                       message: "\"\(room.name)\" is waiting for you in the Rooms tab.",

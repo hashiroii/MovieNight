@@ -1,6 +1,6 @@
 import Foundation
 
-struct Invitation: Codable {
+struct Invitation: Codable, MovieNightPlan {
     let id: UUID
     let roomName: String
     let host: String
@@ -8,8 +8,7 @@ struct Invitation: Codable {
     let date: Date
 
     var detailText: String {
-        let movie = movieTitle ?? "Movie not chosen yet"
-        return "\(host) invited you · \(movie) · \(date.formatted(date: .abbreviated, time: .shortened))"
+        "\(host) invited you · \(movieText) · \(dateText)"
     }
 
     /// The room we join after accepting. The host is the only guest we know about.

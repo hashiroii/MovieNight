@@ -53,16 +53,19 @@ final class RoomsViewController: UIViewController {
     }
 
     private func accept(_ invitation: Invitation) {
-        invitations.removeAll { $0.id == invitation.id }
-        roomStore.saveInvitations(invitations)
+        removeInvitation(invitation)
         roomStore.add(invitation.makeRoom())
         reloadFromStore()
     }
 
     private func decline(_ invitation: Invitation) {
+        removeInvitation(invitation)
+        render()
+    }
+
+    private func removeInvitation(_ invitation: Invitation) {
         invitations.removeAll { $0.id == invitation.id }
         roomStore.saveInvitations(invitations)
-        render()
     }
 
     private func deleteRoom(at index: Int) {
@@ -151,10 +154,6 @@ extension RoomsViewController: RoomCreationDelegate {
         roomStore.add(room)
         segmentedControl.selectedSegmentIndex = Tab.rooms.rawValue
         reloadFromStore()
-        dismiss(animated: true)
-    }
-
-    func createRoomViewControllerDidCancel(_ controller: CreateRoomViewController) {
         dismiss(animated: true)
     }
 }

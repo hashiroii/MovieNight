@@ -5,6 +5,13 @@ protocol RoomCreationDelegate: AnyObject {
     func createRoomViewControllerDidCancel(_ controller: CreateRoomViewController)
 }
 
+extension RoomCreationDelegate where Self: UIViewController {
+    /// Cancel only closes the modal, so every screen that presents it does the same.
+    func createRoomViewControllerDidCancel(_ controller: CreateRoomViewController) {
+        dismiss(animated: true)
+    }
+}
+
 final class CreateRoomViewController: UIViewController {
 
     @IBOutlet private weak var nameTextField: UITextField!
