@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Add Review-->
+        <scene sceneID="rSc-n1-001">
+            <objects>
+                <viewController storyboardIdentifier="AddReviewViewController" id="rVC-01-001" customClass="AddReviewViewController" customModule="MovieNight" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="rVw-01-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" keyboardDismissMode="interactive" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rSV-01-001">
+                                <rect key="frame" x="0.0" y="59" width="393" height="671"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rCV-01-001" userLabel="Content View">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="560"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="rMS-01-001" userLabel="Main Stack">
+                                                <rect key="frame" x="20" y="20" width="353" height="520"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Add Review" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rHL-01-001" userLabel="Header Label">
+                                                        <rect key="frame" x="0.0" y="0.0" width="353" height="33.666666666666664"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                                                        <color key="textColor" systemColor="labelColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rMC-01-001" userLabel="Movie Card View">
+                                                        <rect key="frame" x="0.0" y="53.666666666666664" width="353" height="92"/>
+                                                        <subviews>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" spacing="12" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="rMR-01-001" userLabel="Movie Row Stack">
+                                                                <rect key="frame" x="12" y="12" width="329" height="68"/>
+                                                                <subviews>
+                                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="film" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="rPI-01-001" userLabel="Poster Image View">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="48" height="68"/>
+                                                                        <color key="backgroundColor" systemColor="tertiarySystemBackgroundColor"/>
+                                                                        <color key="tintColor" systemColor="tertiaryLabelColor"/>
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="width" constant="48" id="rPW-01-001"/>
+                                                                            <constraint firstAttribute="height" constant="68" id="rPH-01-001"/>
+                                                                        </constraints>
+                                                                        <userDefinedRuntimeAttributes>
+                                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                                <integer key="value" value="6"/>
+                                                                            </userDefinedRuntimeAttribute>
+                                                                        </userDefinedRuntimeAttributes>
+                                                                    </imageView>
+                                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="rMT-01-001" userLabel="Movie Text Stack">
+                                                                        <rect key="frame" x="60" y="14.333333333333329" width="269" height="39.333333333333343"/>
+                                                                        <subviews>
+                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Movie title" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rTL-01-001" userLabel="Movie Title Label">
+                                                                                <rect key="frame" x="0.0" y="0.0" width="269" height="20.333333333333332"/>
+                                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                                <nil key="highlightedColor"/>
+                                                                            </label>
+                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="2024" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rYL-01-001" userLabel="Movie Year Label">
+                                                                                <rect key="frame" x="0.0" y="24.333333333333314" width="269" height="15"/>
+                                                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                                <nil key="highlightedColor"/>
+                                                                            </label>
+                                                                        </subviews>
+                                                                    </stackView>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                        <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                                        <constraints>
+                                                            <constraint firstItem="rMR-01-001" firstAttribute="top" secondItem="rMC-01-001" secondAttribute="top" constant="12" id="rM1-01-001"/>
+                                                            <constraint firstAttribute="bottom" secondItem="rMR-01-001" secondAttribute="bottom" constant="12" id="rM2-01-001"/>
+                                                            <constraint firstItem="rMR-01-001" firstAttribute="leading" secondItem="rMC-01-001" secondAttribute="leading" constant="12" id="rM3-01-001"/>
+                                                            <constraint firstAttribute="trailing" secondItem="rMR-01-001" secondAttribute="trailing" constant="12" id="rM4-01-001"/>
+                                                        </constraints>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <integer key="value" value="14"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+                                                    </view>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rRV-01-001" userLabel="Rating View" customClass="RatingView" customModule="MovieNight" customModuleProvider="target">
+                                                        <rect key="frame" x="0.0" y="165.66666666666666" width="353" height="56"/>
+                                                        <subviews>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="rRS-01-001" userLabel="Emoji Stack">
+                                                                <rect key="frame" x="12" y="0.0" width="329" height="56"/>
+                                                                <subviews>
+                                                                    <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rB1-01-001" userLabel="Rating 1 Button">
+                                                                        <rect key="frame" x="0.0" y="8" width="48" height="40"/>
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="32"/>
+                                                                        <state key="normal" title="😡"/>
+                                                                        <connections>
+                                                                            <action selector="emojiTapped:" destination="rRV-01-001" eventType="touchUpInside" id="rA1-01-001"/>
+                                                                        </connections>
+                                                                    </button>
+                                                                    <button opaque="NO" tag="2" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rB2-01-001" userLabel="Rating 2 Button">
+                                                                        <rect key="frame" x="70" y="8" width="48" height="40"/>
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="32"/>
+                                                                        <state key="normal" title="😕"/>
+                                                                        <connections>
+                                                                            <action selector="emojiTapped:" destination="rRV-01-001" eventType="touchUpInside" id="rA2-01-001"/>
+                                                                        </connections>
+                                                                    </button>
+                                                                    <button opaque="NO" tag="3" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rB3-01-001" userLabel="Rating 3 Button">
+                                                                        <rect key="frame" x="140" y="8" width="48" height="40"/>
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="32"/>
+                                                                        <state key="normal" title="😐"/>
+                                                                        <connections>
+                                                                            <action selector="emojiTapped:" destination="rRV-01-001" eventType="touchUpInside" id="rA3-01-001"/>
+                                                                        </connections>
+                                                                    </button>
+                                                                    <button opaque="NO" tag="4" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rB4-01-001" userLabel="Rating 4 Button">
+                                                                        <rect key="frame" x="210" y="8" width="48" height="40"/>
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="32"/>
+                                                                        <state key="normal" title="🙂"/>
+                                                                        <connections>
+                                                                            <action selector="emojiTapped:" destination="rRV-01-001" eventType="touchUpInside" id="rA4-01-001"/>
+                                                                        </connections>
+                                                                    </button>
+                                                                    <button opaque="NO" tag="5" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rB5-01-001" userLabel="Rating 5 Button">
+                                                                        <rect key="frame" x="281" y="8" width="48" height="40"/>
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="32"/>
+                                                                        <state key="normal" title="🤩"/>
+                                                                        <connections>
+                                                                            <action selector="emojiTapped:" destination="rRV-01-001" eventType="touchUpInside" id="rA5-01-001"/>
+                                                                        </connections>
+                                                                    </button>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="56" id="rRH-01-001"/>
+                                                            <constraint firstItem="rRS-01-001" firstAttribute="top" secondItem="rRV-01-001" secondAttribute="top" id="rR1-01-001"/>
+                                                            <constraint firstAttribute="bottom" secondItem="rRS-01-001" secondAttribute="bottom" id="rR2-01-001"/>
+                                                            <constraint firstItem="rRS-01-001" firstAttribute="leading" secondItem="rRV-01-001" secondAttribute="leading" constant="12" id="rR3-01-001"/>
+                                                            <constraint firstAttribute="trailing" secondItem="rRS-01-001" secondAttribute="trailing" constant="12" id="rR4-01-001"/>
+                                                        </constraints>
+                                                        <connections>
+                                                            <outletCollection property="emojiButtons" destination="rB1-01-001" collectionClass="NSMutableArray" id="rO1-01-001"/>
+                                                            <outletCollection property="emojiButtons" destination="rB2-01-001" collectionClass="NSMutableArray" id="rO2-01-001"/>
+                                                            <outletCollection property="emojiButtons" destination="rB3-01-001" collectionClass="NSMutableArray" id="rO3-01-001"/>
+                                                            <outletCollection property="emojiButtons" destination="rB4-01-001" collectionClass="NSMutableArray" id="rO4-01-001"/>
+                                                            <outletCollection property="emojiButtons" destination="rB5-01-001" collectionClass="NSMutableArray" id="rO5-01-001"/>
+                                                        </connections>
+                                                    </view>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="rVS-01-001" userLabel="Review Stack">
+                                                        <rect key="frame" x="0.0" y="241.66666666666669" width="353" height="163.66666666666669"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="YOUR REVIEW" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rRL-01-001" userLabel="Review Header Label">
+                                                                <rect key="frame" x="0.0" y="0.0" width="353" height="15.666666666666666"/>
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rTC-01-001" userLabel="Text Card View">
+                                                                <rect key="frame" x="0.0" y="23.666666666666686" width="353" height="140"/>
+                                                                <subviews>
+                                                                    <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="rTV-01-001" userLabel="Review Text View">
+                                                                        <rect key="frame" x="12" y="12" width="329" height="116"/>
+                                                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                                        <string key="text"></string>
+                                                                        <color key="textColor" systemColor="labelColor"/>
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                                        <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                                                    </textView>
+                                                                </subviews>
+                                                                <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" constant="140" id="rTH-01-001"/>
+                                                                    <constraint firstItem="rTV-01-001" firstAttribute="top" secondItem="rTC-01-001" secondAttribute="top" constant="12" id="rT1-01-001"/>
+                                                                    <constraint firstAttribute="bottom" secondItem="rTV-01-001" secondAttribute="bottom" constant="12" id="rT2-01-001"/>
+                                                                    <constraint firstItem="rTV-01-001" firstAttribute="leading" secondItem="rTC-01-001" secondAttribute="leading" constant="12" id="rT3-01-001"/>
+                                                                    <constraint firstAttribute="trailing" secondItem="rTV-01-001" secondAttribute="trailing" constant="12" id="rT4-01-001"/>
+                                                                </constraints>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                        <integer key="value" value="14"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                </userDefinedRuntimeAttributes>
+                                                            </view>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="rDR-01-001" userLabel="Date Row Stack">
+                                                        <rect key="frame" x="0.0" y="425.33333333333331" width="353" height="34"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Watched on" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rDL-01-001" userLabel="Date Label">
+                                                                <rect key="frame" x="0.0" y="6.6666666666666856" width="259" height="20.333333333333332"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <datePicker contentMode="scaleToFill" horizontalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" datePickerMode="date" style="compact" translatesAutoresizingMaskIntoConstraints="NO" id="rDP-01-001" userLabel="Watched Date Picker">
+                                                                <rect key="frame" x="259" y="0.0" width="94" height="34"/>
+                                                            </datePicker>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="rSR-01-001" userLabel="Switch Row Stack">
+                                                        <rect key="frame" x="0.0" y="479.33333333333331" width="353" height="31"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Would watch again" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rSL-01-001" userLabel="Switch Label">
+                                                                <rect key="frame" x="0.0" y="5.3333333333333144" width="302" height="20.333333333333332"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                                <color key="textColor" systemColor="labelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="rSW-01-001" userLabel="Watch Again Switch">
+                                                                <rect key="frame" x="304" y="0.0" width="51" height="31"/>
+                                                            </switch>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstItem="rMS-01-001" firstAttribute="top" secondItem="rCV-01-001" secondAttribute="top" constant="20" id="rC1-01-001"/>
+                                            <constraint firstAttribute="bottom" secondItem="rMS-01-001" secondAttribute="bottom" constant="20" id="rC2-01-001"/>
+                                            <constraint firstItem="rMS-01-001" firstAttribute="leading" secondItem="rCV-01-001" secondAttribute="leading" constant="20" id="rC3-01-001"/>
+                                            <constraint firstAttribute="trailing" secondItem="rMS-01-001" secondAttribute="trailing" constant="20" id="rC4-01-001"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="rCV-01-001" firstAttribute="top" secondItem="rCL-01-001" secondAttribute="top" id="rS1-01-001"/>
+                                    <constraint firstItem="rCV-01-001" firstAttribute="leading" secondItem="rCL-01-001" secondAttribute="leading" id="rS2-01-001"/>
+                                    <constraint firstItem="rCV-01-001" firstAttribute="trailing" secondItem="rCL-01-001" secondAttribute="trailing" id="rS3-01-001"/>
+                                    <constraint firstItem="rCV-01-001" firstAttribute="bottom" secondItem="rCL-01-001" secondAttribute="bottom" id="rS4-01-001"/>
+                                    <constraint firstItem="rCV-01-001" firstAttribute="width" secondItem="rFL-01-001" secondAttribute="width" id="rS5-01-001"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="rCL-01-001"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="rFL-01-001"/>
+                            </scrollView>
+                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="rBS-01-001" userLabel="Button Stack">
+                                <rect key="frame" x="20" y="742" width="353" height="50"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rCB-01-001" userLabel="Cancel Button">
+                                        <rect key="frame" x="0.0" y="0.0" width="170.66666666666666" height="50"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="gray" title="Cancel" cornerStyle="large">
+                                            <fontDescription key="titleFontDescription" type="boldSystem" pointSize="17"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="cancelTapped:" destination="rVC-01-001" eventType="touchUpInside" id="rAC-01-001"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rSB-01-001" userLabel="Save Button">
+                                        <rect key="frame" x="182.66666666666663" y="0.0" width="170.33333333333337" height="50"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Save" cornerStyle="large">
+                                            <fontDescription key="titleFontDescription" type="boldSystem" pointSize="17"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="saveTapped:" destination="rVC-01-001" eventType="touchUpInside" id="rAS-01-001"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="rBH-01-001"/>
+                                </constraints>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="rSA-01-001"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="rSV-01-001" firstAttribute="top" secondItem="rSA-01-001" secondAttribute="top" id="rK1-01-001"/>
+                            <constraint firstItem="rSV-01-001" firstAttribute="leading" secondItem="rVw-01-001" secondAttribute="leading" id="rK2-01-001"/>
+                            <constraint firstAttribute="trailing" secondItem="rSV-01-001" secondAttribute="trailing" id="rK3-01-001"/>
+                            <constraint firstItem="rBS-01-001" firstAttribute="top" secondItem="rSV-01-001" secondAttribute="bottom" constant="12" id="rK4-01-001"/>
+                            <constraint firstItem="rBS-01-001" firstAttribute="leading" secondItem="rSA-01-001" secondAttribute="leading" constant="20" id="rK5-01-001"/>
+                            <constraint firstItem="rSA-01-001" firstAttribute="trailing" secondItem="rBS-01-001" secondAttribute="trailing" constant="20" id="rK6-01-001"/>
+                            <constraint firstItem="rSA-01-001" firstAttribute="bottom" secondItem="rBS-01-001" secondAttribute="bottom" constant="12" id="rK7-01-001"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="posterImageView" destination="rPI-01-001" id="rX0-01-001"/>
+                        <outlet property="movieTitleLabel" destination="rTL-01-001" id="rX1-01-001"/>
+                        <outlet property="movieYearLabel" destination="rYL-01-001" id="rX2-01-001"/>
+                        <outlet property="ratingView" destination="rRV-01-001" id="rX3-01-001"/>
+                        <outlet property="reviewTextView" destination="rTV-01-001" id="rX4-01-001"/>
+                        <outlet property="datePicker" destination="rDP-01-001" id="rX5-01-001"/>
+                        <outlet property="watchAgainSwitch" destination="rSW-01-001" id="rX6-01-001"/>
+                        <outlet property="saveButton" destination="rSB-01-001" id="rX7-01-001"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="rFR-01-001" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="film" catalog="system" width="128" height="93"/>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondarySystemBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="tertiaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.29803921568627451" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="tertiarySystemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
