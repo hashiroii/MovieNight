@@ -45,8 +45,7 @@ final class RoomsViewController: UIViewController {
     }
 
     private func deleteRoom(at index: Int) {
-        rooms.remove(at: index)
-        roomStore.saveRooms(rooms)
+        roomStore.delete(rooms[index])
         reloadFromStore()
     }
 }
@@ -76,6 +75,12 @@ extension RoomsViewController: UITableViewDataSource {
 // MARK: - UITableViewDelegate
 
 extension RoomsViewController: UITableViewDelegate {
+
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        guard !rooms.isEmpty else { return }
+        let detailVC = RoomDetailViewController.make(room: rooms[indexPath.row])
+        navigationController?.pushViewController(detailVC, animated: true)
+    }
 
     func tableView(_ tableView: UITableView,
                    trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {

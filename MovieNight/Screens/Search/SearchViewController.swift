@@ -19,6 +19,28 @@ final class SearchViewController: UIViewController {
     private var movies: [Movie] = []
     private var lastQuery = ""
 
+    /// Set when a room is choosing a movie: tapping a movie gives it back instead of opening its page.
+    private let onPick: ((Movie) -> Void)?
+
+    init?(coder: NSCoder, onPick: @escaping (Movie) -> Void) {
+        self.onPick = onPick
+        super.init(coder: coder)
+    }
+
+    required init?(coder: NSCoder) {
+        onPick = nil
+        super.init(coder: coder)
+    }
+
+    static func makePicker(onPick: @escaping (Movie) -> Void) -> SearchViewController {
+        let storyboard = UIStoryboard(name: "Search", bundle: nil)
+        let picker = storyboard.instantiateViewController(identifier: "SearchViewController") { coder in
+            SearchViewController(coder: coder, onPick: onPick)
+        }
+        picker.title = "Choose a Movie"
+        return picker
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         tableView.dataSource = self
@@ -96,6 +118,10 @@ extension SearchViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         let movie = movies[indexPath.row]
+        if let onPick {
+            onPick(movie)
+            return
+        }
         let storyboard = UIStoryboard(name: "MovieDetail", bundle: nil)
         let detailVC = storyboard.instantiateViewController(identifier: "MovieDetailViewController") { coder in
             MovieDetailViewController(coder: coder, movie: movie)

@@ -11,6 +11,14 @@ extension RoomStoring {
     func add(_ room: Room) {
         saveRooms(loadRooms() + [room])
     }
+
+    func update(_ room: Room) {
+        saveRooms(loadRooms().map { $0.id == room.id ? room : $0 })
+    }
+
+    func delete(_ room: Room) {
+        saveRooms(loadRooms().filter { $0.id != room.id })
+    }
 }
 
 /// Keeps rooms and invitations on the device as JSON inside UserDefaults.
