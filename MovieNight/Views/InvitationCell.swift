@@ -2,6 +2,7 @@ import UIKit
 
 final class InvitationCell: UITableViewCell {
 
+    @IBOutlet private weak var avatarLabel: UILabel!
     @IBOutlet private weak var titleLabel: UILabel!
     @IBOutlet private weak var detailLabel: UILabel!
 
@@ -17,6 +18,7 @@ final class InvitationCell: UITableViewCell {
     func configure(with invitation: Invitation,
                    onAccept: @escaping () -> Void,
                    onDecline: @escaping () -> Void) {
+        avatarLabel.text = String(invitation.host.prefix(1))
         titleLabel.text = invitation.roomName
         detailLabel.text = invitation.detailText
         self.onAccept = onAccept

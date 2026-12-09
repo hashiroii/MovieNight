@@ -14,11 +14,13 @@ extension RoomCreationDelegate where Self: UIViewController {
 
 final class CreateRoomViewController: UIViewController {
 
+    @IBOutlet private weak var headingLabel: UILabel!
     @IBOutlet private weak var nameTextField: UITextField!
     @IBOutlet private weak var movieLabel: UILabel!
     @IBOutlet private weak var datePicker: UIDatePicker!
     @IBOutlet private weak var guestsTextField: UITextField!
-    @IBOutlet private weak var doneButton: UIBarButtonItem!
+    @IBOutlet private weak var createBarButton: UIBarButtonItem!
+    @IBOutlet private weak var createButton: UIButton!
 
     private let movieTitle: String?
     private weak var delegate: RoomCreationDelegate?
@@ -48,9 +50,10 @@ final class CreateRoomViewController: UIViewController {
         super.viewDidLoad()
         nameTextField.delegate = self
         guestsTextField.delegate = self
-        movieLabel.text = "Movie: \(movieTitle ?? "choose later")"
+        headingLabel.setTitle("Create", bold: "Room")
+        movieLabel.text = movieTitle ?? "Choose later"
         datePicker.minimumDate = Date()
-        updateDoneButton()
+        updateCreateButtons()
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -64,7 +67,8 @@ final class CreateRoomViewController: UIViewController {
         delegate?.createRoomViewControllerDidCancel(self)
     }
 
-    @IBAction private func doneTapped(_ sender: UIBarButtonItem) {
+    /// Both the Create button in the bar and the big button at the bottom call this.
+    @IBAction private func createTapped(_ sender: Any) {
         guard !roomName.isEmpty else { return }
         let room = Room(id: UUID(), name: roomName, movieTitle: movieTitle,
                         date: datePicker.date, guests: guests)
@@ -72,7 +76,7 @@ final class CreateRoomViewController: UIViewController {
     }
 
     @IBAction private func nameChanged(_ sender: UITextField) {
-        updateDoneButton()
+        updateCreateButtons()
     }
 
     // MARK: - Helpers
@@ -89,8 +93,9 @@ final class CreateRoomViewController: UIViewController {
             .filter { !$0.isEmpty }
     }
 
-    private func updateDoneButton() {
-        doneButton.isEnabled = !roomName.isEmpty
+    private func updateCreateButtons() {
+        createBarButton.isEnabled = !roomName.isEmpty
+        createButton.isEnabled = !roomName.isEmpty
     }
 }
 
