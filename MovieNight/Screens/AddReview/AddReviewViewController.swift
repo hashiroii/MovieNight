@@ -43,6 +43,8 @@ final class AddReviewViewController: UIViewController {
     @IBAction private func saveTapped(_ sender: UIButton) {
         guard let rating = Rating(rawValue: ratingView.rating) else { return }
         let review = Review(movieID: movie.id,
+            movieTitle: movie.title,
+            posterPath: movie.posterPath,
             rating: rating,
             text: reviewTextView.text,
             watchedDate: datePicker.date,

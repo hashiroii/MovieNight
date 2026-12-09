@@ -11,6 +11,7 @@ final class MovieDetailViewController: UIViewController {
     private let movie: Movie
     private let imageLoader: ImageLoading = KingfisherImageLoader()
     private let roomStore: RoomStoring = UserDefaultsRoomStore()
+    private let reviewStore: ReviewStoring = UserDefaultsReviewStore()
     
     init?(coder: NSCoder, movie: Movie) {
         self.movie = movie
@@ -27,6 +28,9 @@ final class MovieDetailViewController: UIViewController {
         metaLabel.text = "\(movie.year) · Rating \(movie.ratingText)"
         overviewLabel.text = movie.overview.isEmpty ? "No overview available." : movie.overview
         imageLoader.load(movie.posterURL, into: posterImageView)
+        if let review = reviewStore.review(forMovieID: movie.id) {
+            show(review)
+        }
     }
 
     @IBAction private func reviewButtonTapped(_ sender: UIButton) {
@@ -36,6 +40,7 @@ final class MovieDetailViewController: UIViewController {
             AddReviewViewController(coder: coder, movie: movie)
         }
         addReviewVC.onSave = { [weak self] review in
+            self?.reviewStore.save(review)
             self?.show(review)
         }
         present(addReviewVC, animated: true)

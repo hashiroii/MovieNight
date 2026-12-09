@@ -1,6 +1,6 @@
 import Foundation
 
-enum Rating: Int, CaseIterable {
+enum Rating: Int, CaseIterable, Codable {
     case terrible = 1, poor, okay, good, excellent
 
     var emoji: String {
@@ -14,10 +14,17 @@ enum Rating: Int, CaseIterable {
     }
 }
 
-struct Review {
+struct Review: Codable {
     let movieID: Int
+    let movieTitle: String
+    let posterPath: String?
     let rating: Rating
     let text: String
     let watchedDate: Date
     let wouldWatchAgain: Bool
+
+    var posterURL: URL? {
+        guard let posterPath else { return nil }
+        return URL(string: "https://image.tmdb.org/t/p/w342\(posterPath)")
+    }
 }
