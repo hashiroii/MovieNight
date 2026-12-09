@@ -19,6 +19,7 @@
                     <connections>
                         <segue destination="hNC-01-001" kind="relationship" relationship="viewControllers" id="tSM-01-001"/>
                         <segue destination="rRf-01-001" kind="relationship" relationship="viewControllers" id="tSR-01-001"/>
+                        <segue destination="pRf-01-001" kind="relationship" relationship="viewControllers" id="tSP-01-001"/>
                     </connections>
                 </tabBarController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="tFR-01-001" sceneMemberID="firstResponder"/>
@@ -57,6 +58,14 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="tF2-01-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-700" y="600"/>
+        </scene>
+        <!--Profile Reference-->
+        <scene sceneID="pRS-01-002">
+            <objects>
+                <viewControllerPlaceholder storyboardName="Profile" id="pRf-01-001" sceneMemberID="viewController"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="tF3-01-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-700" y="1200"/>
         </scene>
     </scenes>
     <resources>
