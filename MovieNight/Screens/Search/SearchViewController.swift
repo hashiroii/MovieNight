@@ -95,6 +95,12 @@ extension SearchViewController: UITableViewDelegate {
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
+        let movie = movies[indexPath.row]
+        let storyboard = UIStoryboard(name: "MovieDetail", bundle: nil)
+        let detailVC = storyboard.instantiateViewController(identifier: "MovieDetailViewController") { coder in
+            MovieDetailViewController(coder: coder, movie: movie)
+        }
+        navigationController?.pushViewController(detailVC, animated: true)
     }
 }
 
