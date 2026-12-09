@@ -6,6 +6,7 @@ final class SearchViewController: UIViewController {
     @IBOutlet private weak var tableView: UITableView!
     @IBOutlet private weak var loadingIndicator: UIActivityIndicatorView!
     @IBOutlet private weak var messageLabel: UILabel!
+    @IBOutlet private weak var sectionLabel: UILabel!
 
     private enum State {
         case idle
@@ -17,7 +18,9 @@ final class SearchViewController: UIViewController {
 
     private let movieService: MovieServicing = TMDBMovieService()
     private var movies: [Movie] = []
+    private var popularMovies: [Movie] = []
     private var lastQuery = ""
+    private var pendingSearch: DispatchWorkItem?
 
     /// Set when a room is choosing a movie: tapping a movie gives it back instead of opening its page.
     private let onPick: ((Movie) -> Void)?
@@ -46,14 +49,33 @@ final class SearchViewController: UIViewController {
         tableView.dataSource = self
         tableView.delegate = self
         searchBar.delegate = self
-        render(.idle)
+        loadPopular()
+    }
+
+    private func loadPopular() {
+        sectionLabel.text = "POPULAR"
+        render(.loading)
+        movieService.fetchPopularMovies { [weak self] result in
+            DispatchQueue.main.async {
+                guard let self, self.searchBar.text?.isEmpty ?? true else { return }
+                switch result {
+                case .success(let movies):
+                    self.popularMovies = movies
+                    self.render(.loaded(movies))
+                case .failure:
+                    self.render(.idle)
+                }
+            }
+        }
     }
 
     private func search(for query: String) {
         lastQuery = query
+        sectionLabel.text = "RESULTS"
         render(.loading)
         movieService.searchMovies(query: query) { [weak self] result in
             DispatchQueue.main.async {
+                guard query == self?.lastQuery else { return }
                 switch result {
                 case .success(let movies):
                     self?.render(movies.isEmpty ? .empty : .loaded(movies))
@@ -132,10 +154,27 @@ extension SearchViewController: UITableViewDelegate {
 
 extension SearchViewController: UISearchBarDelegate {
 
+    func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
+        pendingSearch?.cancel()
+        let query = searchText.trimmingCharacters(in: .whitespaces)
+        guard !query.isEmpty else {
+            lastQuery = ""
+            sectionLabel.text = "POPULAR"
+            render(popularMovies.isEmpty ? .idle : .loaded(popularMovies))
+            return
+        }
+        let work = DispatchWorkItem { [weak self] in
+            self?.search(for: query)
+        }
+        pendingSearch = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4, execute: work)
+    }
+
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
         let query = (searchBar.text ?? "").trimmingCharacters(in: .whitespaces)
         guard !query.isEmpty else { return }
         searchBar.resignFirstResponder()
+        pendingSearch?.cancel()
         search(for: query)
     }
 }

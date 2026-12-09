@@ -147,6 +147,7 @@
                     <navigationItem key="navigationItem" title="Search" id="sNI-01-001"/>
                     <connections>
                         <outlet property="loadingIndicator" destination="sAI-01-001" id="TrJ-qx-YYA"/>
+                        <outlet property="sectionLabel" destination="sRL-01-001" id="sXL-01-001"/>
                         <outlet property="messageLabel" destination="sML-01-001" id="PLV-1L-2Kg"/>
                         <outlet property="searchBar" destination="sBr-01-001" id="ETy-NM-6sh"/>
                         <outlet property="tableView" destination="sTV-01-001" id="p2Y-KH-6O9"/>
