@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="rNC-01-001">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Rooms Navigation Controller-->
+        <scene sceneID="rNS-01-001">
+            <objects>
+                <navigationController id="rNC-01-001" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Rooms" image="person.2" catalog="system" id="rTI-01-001"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="rNB-01-001">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="rVC-01-001" kind="relationship" relationship="rootViewController" id="rRS-01-001"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="rF1-01-001" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-700" y="0.0"/>
+        </scene>
+        <!--Rooms-->
+        <scene sceneID="rSc-01-001">
+            <objects>
+                <viewController storyboardIdentifier="RoomsViewController" id="rVC-01-001" customClass="RoomsViewController" customModule="MovieNight" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="rVw-01-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="rSC-01-001" userLabel="Section Control">
+                                <rect key="frame" x="20" y="115" width="353" height="32"/>
+                                <segments>
+                                    <segment title="My Rooms"/>
+                                    <segment title="Invitations"/>
+                                </segments>
+                                <connections>
+                                    <action selector="sectionChanged:" destination="rVC-01-001" eventType="valueChanged" id="rSA-01-001"/>
+                                </connections>
+                            </segmentedControl>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="72" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="rTV-01-001">
+                                <rect key="frame" x="0.0" y="154" width="393" height="615"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="RoomCell" id="rCl-01-001">
+                                        <rect key="frame" x="20" y="55.333333333333343" width="353" height="44"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="rCl-01-001" id="rCV-01-001">
+                                            <rect key="frame" x="0.0" y="0.0" width="353" height="44"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="InvitationCell" id="iCl-01-001" customClass="InvitationCell" customModule="MovieNight" customModuleProvider="target">
+                                        <rect key="frame" x="20" y="99.333333333333343" width="353" height="122"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="iCl-01-001" id="iCV-01-001">
+                                            <rect key="frame" x="0.0" y="0.0" width="353" height="122"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="iVS-01-001" userLabel="Invitation Stack">
+                                                    <rect key="frame" x="16" y="12" width="321" height="98"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Room name" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iTL-01-001" userLabel="Title Label">
+                                                            <rect key="frame" x="0.0" y="0.0" width="321" height="20.333333333333332"/>
+                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Magzhan invited you" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iDL-01-001" userLabel="Detail Label">
+                                                            <rect key="frame" x="0.0" y="28.333333333333336" width="321" height="17"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="iBS-01-001" userLabel="Button Stack">
+                                                            <rect key="frame" x="0.0" y="53.333333333333336" width="321" height="44.666666666666664"/>
+                                                            <subviews>
+                                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="iAB-01-001" userLabel="Accept Button">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="154.66666666666666" height="44.666666666666664"/>
+                                                                    <state key="normal" title="Button"/>
+                                                                    <buttonConfiguration key="configuration" style="filled" title="Accept" cornerStyle="medium"/>
+                                                                    <connections>
+                                                                        <action selector="acceptTapped:" destination="iCl-01-001" eventType="touchUpInside" id="iAA-01-001"/>
+                                                                    </connections>
+                                                                </button>
+                                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="iDB-01-001" userLabel="Decline Button">
+                                                                    <rect key="frame" x="166.66666666666666" y="0.0" width="154.33333333333334" height="44.666666666666664"/>
+                                                                    <state key="normal" title="Button"/>
+                                                                    <buttonConfiguration key="configuration" style="gray" title="Decline" cornerStyle="medium"/>
+                                                                    <connections>
+                                                                        <action selector="declineTapped:" destination="iCl-01-001" eventType="touchUpInside" id="iDA-01-001"/>
+                                                                    </connections>
+                                                                </button>
+                                                            </subviews>
+                                                        </stackView>
+                                                    </subviews>
+                                                </stackView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="iVS-01-001" firstAttribute="top" secondItem="iCV-01-001" secondAttribute="top" constant="12" id="iC1-01-001"/>
+                                                <constraint firstAttribute="bottom" secondItem="iVS-01-001" secondAttribute="bottom" priority="999" constant="12" id="iC2-01-001"/>
+                                                <constraint firstItem="iVS-01-001" firstAttribute="leading" secondItem="iCV-01-001" secondAttribute="leading" constant="16" id="iC3-01-001"/>
+                                                <constraint firstAttribute="trailing" secondItem="iVS-01-001" secondAttribute="trailing" constant="16" id="iC4-01-001"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="detailLabel" destination="iDL-01-001" id="iO1-01-001"/>
+                                            <outlet property="titleLabel" destination="iTL-01-001" id="iO2-01-001"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No rooms yet" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rML-01-001" userLabel="Message Label">
+                                <rect key="frame" x="32" y="451.33333333333331" width="329" height="20.333333333333314"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="rSA-01-002"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="rSC-01-001" firstAttribute="top" secondItem="rSA-01-002" secondAttribute="top" constant="12" id="rK1-01-001"/>
+                            <constraint firstItem="rSC-01-001" firstAttribute="leading" secondItem="rSA-01-002" secondAttribute="leading" constant="20" id="rK2-01-001"/>
+                            <constraint firstItem="rSA-01-002" firstAttribute="trailing" secondItem="rSC-01-001" secondAttribute="trailing" constant="20" id="rK3-01-001"/>
+                            <constraint firstItem="rTV-01-001" firstAttribute="top" secondItem="rSC-01-001" secondAttribute="bottom" constant="8" id="rK4-01-001"/>
+                            <constraint firstItem="rTV-01-001" firstAttribute="leading" secondItem="rVw-01-001" secondAttribute="leading" id="rK5-01-001"/>
+                            <constraint firstAttribute="trailing" secondItem="rTV-01-001" secondAttribute="trailing" id="rK6-01-001"/>
+                            <constraint firstAttribute="bottom" secondItem="rTV-01-001" secondAttribute="bottom" id="rK7-01-001"/>
+                            <constraint firstItem="rML-01-001" firstAttribute="centerY" secondItem="rTV-01-001" secondAttribute="centerY" id="rK8-01-001"/>
+                            <constraint firstItem="rML-01-001" firstAttribute="leading" secondItem="rSA-01-002" secondAttribute="leading" constant="32" id="rK9-01-001"/>
+                            <constraint firstItem="rSA-01-002" firstAttribute="trailing" secondItem="rML-01-001" secondAttribute="trailing" constant="32" id="rKA-01-001"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Rooms" id="rNI-01-001">
+                        <barButtonItem key="rightBarButtonItem" systemItem="add" id="rAB-01-001">
+                            <connections>
+                                <action selector="addTapped:" destination="rVC-01-001" id="rAA-01-001"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="messageLabel" destination="rML-01-001" id="rO1-01-001"/>
+                        <outlet property="segmentedControl" destination="rSC-01-001" id="rO2-01-001"/>
+                        <outlet property="tableView" destination="rTV-01-001" id="rO3-01-001"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="rF2-01-001" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="person.2" catalog="system" width="128" height="81"/>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

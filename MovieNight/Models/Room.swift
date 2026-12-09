@@ -13,6 +13,7 @@ struct Room: Codable {
 
     var detailText: String {
         let movie = movieTitle ?? "Movie not chosen yet"
-        return "\(movie) · \(dateText)"
+        let line = "\(movie) · \(dateText)"
+        return guests.isEmpty ? line : line + "\nWith " + guests.joined(separator: ", ")
     }
 }
