@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Movie Detail View Controller-->
+        <scene sceneID="dSc-n1-001">
+            <objects>
+                <viewController storyboardIdentifier="MovieDetailViewController" id="dVC-01-001" customClass="MovieDetailViewController" customModule="MovieNight" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="dVw-01-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dSV-01-001">
+                                <rect key="frame" x="0.0" y="118" width="393" height="734"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dCV-01-001" userLabel="Content View">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="738.33333333333337"/>
+                                        <subviews>
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="film" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="dPI-01-001" userLabel="Poster Image View">
+                                                <rect key="frame" x="0.0" y="1.6666666666666572" width="393" height="488.33333333333326"/>
+                                                <color key="backgroundColor" systemColor="tertiarySystemBackgroundColor"/>
+                                                <color key="tintColor" systemColor="tertiaryLabelColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" secondItem="dPI-01-001" secondAttribute="height" multiplier="0.8" id="dPA-01-001"/>
+                                                </constraints>
+                                            </imageView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="dIS-01-001" userLabel="Info Stack">
+                                                <rect key="frame" x="20" y="511.33333333333337" width="353" height="203"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="dHS-01-001" userLabel="Header Stack">
+                                                        <rect key="frame" x="0.0" y="0.0" width="353" height="62"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Movie title" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dTL-01-001" userLabel="Title Label">
+                                                                <rect key="frame" x="0.0" y="0.0" width="353" height="33.666666666666664"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="2024 · Rating 7.5" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dML-01-001" userLabel="Meta Label">
+                                                                <rect key="frame" x="0.0" y="41.666666666666629" width="353" height="20.333333333333329"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="dOS-01-001" userLabel="Overview Stack">
+                                                        <rect key="frame" x="0.0" y="86" width="353" height="43"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="OVERVIEW" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dOH-01-001" userLabel="Overview Header Label">
+                                                                <rect key="frame" x="0.0" y="0.0" width="353" height="15.666666666666666"/>
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Overview text" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dOL-01-001" userLabel="Overview Label">
+                                                                <rect key="frame" x="0.0" y="23.666666666666629" width="353" height="19.333333333333329"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dRB-01-001" userLabel="Review Button">
+                                                        <rect key="frame" x="0.0" y="153" width="353" height="50"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="50" id="dRH-01-001"/>
+                                                        </constraints>
+                                                        <state key="normal" title="Button"/>
+                                                        <buttonConfiguration key="configuration" style="filled" title="Write a Review" cornerStyle="large">
+                                                            <fontDescription key="titleFontDescription" type="boldSystem" pointSize="17"/>
+                                                        </buttonConfiguration>
+                                                    </button>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstItem="dPI-01-001" firstAttribute="top" secondItem="dCV-01-001" secondAttribute="top" id="dC1-01-001"/>
+                                            <constraint firstItem="dPI-01-001" firstAttribute="leading" secondItem="dCV-01-001" secondAttribute="leading" id="dC2-01-001"/>
+                                            <constraint firstAttribute="trailing" secondItem="dPI-01-001" secondAttribute="trailing" id="dC3-01-001"/>
+                                            <constraint firstItem="dIS-01-001" firstAttribute="top" secondItem="dPI-01-001" secondAttribute="bottom" constant="20" id="dC4-01-001"/>
+                                            <constraint firstItem="dIS-01-001" firstAttribute="leading" secondItem="dCV-01-001" secondAttribute="leading" constant="20" id="dC5-01-001"/>
+                                            <constraint firstAttribute="trailing" secondItem="dIS-01-001" secondAttribute="trailing" constant="20" id="dC6-01-001"/>
+                                            <constraint firstAttribute="bottom" secondItem="dIS-01-001" secondAttribute="bottom" constant="24" id="dC7-01-001"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="dCV-01-001" firstAttribute="top" secondItem="dCL-01-001" secondAttribute="top" id="dS1-01-001"/>
+                                    <constraint firstItem="dCV-01-001" firstAttribute="leading" secondItem="dCL-01-001" secondAttribute="leading" id="dS2-01-001"/>
+                                    <constraint firstItem="dCV-01-001" firstAttribute="trailing" secondItem="dCL-01-001" secondAttribute="trailing" id="dS3-01-001"/>
+                                    <constraint firstItem="dCV-01-001" firstAttribute="bottom" secondItem="dCL-01-001" secondAttribute="bottom" id="dS4-01-001"/>
+                                    <constraint firstItem="dCV-01-001" firstAttribute="width" secondItem="dFL-01-001" secondAttribute="width" id="dS5-01-001"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="dCL-01-001"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="dFL-01-001"/>
+                            </scrollView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="dSA-01-001"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="dSV-01-001" firstAttribute="top" secondItem="dSA-01-001" secondAttribute="top" id="dK1-01-001"/>
+                            <constraint firstItem="dSV-01-001" firstAttribute="leading" secondItem="dVw-01-001" secondAttribute="leading" id="dK2-01-001"/>
+                            <constraint firstAttribute="trailing" secondItem="dSV-01-001" secondAttribute="trailing" id="dK3-01-001"/>
+                            <constraint firstAttribute="bottom" secondItem="dSV-01-001" secondAttribute="bottom" id="dK4-01-001"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="dNI-01-001"/>
+                    <connections>
+                        <outlet property="metaLabel" destination="dML-01-001" id="Ylc-Lb-XHv"/>
+                        <outlet property="overviewLabel" destination="dOL-01-001" id="iNq-lt-Ssf"/>
+                        <outlet property="posterImageView" destination="dPI-01-001" id="2cP-ZM-bry"/>
+                        <outlet property="titleLabel" destination="dTL-01-001" id="cnb-hr-2ee"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dFR-01-001" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="film" catalog="system" width="128" height="93"/>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="tertiaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.29803921568627451" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="tertiarySystemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
