@@ -107,22 +107,13 @@ final class SearchViewController: UIViewController {
             messageLabel.text = "No movies found for \"\(lastQuery)\""
             messageLabel.isHidden = false
         case .error(let error):
-            showError(error)
+            showLoadingError(error) { [weak self] in
+                guard let self else { return }
+                self.search(for: self.lastQuery)
+            }
         }
 
         tableView.reloadData()
-    }
-
-    private func showError(_ error: Error) {
-        let alert = UIAlertController(title: "Couldn't load movies",
-                                      message: error.localizedDescription,
-                                      preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
-        alert.addAction(UIAlertAction(title: "Retry", style: .default) { [weak self] _ in
-            guard let self else { return }
-            self.search(for: self.lastQuery)
-        })
-        present(alert, animated: true)
     }
 }
 
@@ -163,7 +154,7 @@ extension SearchViewController: UISearchBarDelegate {
 
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
         pendingSearch?.cancel()
-        let query = searchText.trimmingCharacters(in: .whitespaces)
+        let query = searchText.trimmed
         guard !query.isEmpty else {
             lastQuery = ""
             sectionLabel.text = "POPULAR"
@@ -178,7 +169,7 @@ extension SearchViewController: UISearchBarDelegate {
     }
 
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
-        let query = (searchBar.text ?? "").trimmingCharacters(in: .whitespaces)
+        let query = (searchBar.text ?? "").trimmed
         guard !query.isEmpty else { return }
         searchBar.resignFirstResponder()
         pendingSearch?.cancel()

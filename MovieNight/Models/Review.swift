@@ -23,8 +23,17 @@ struct Review: Codable {
     let watchedDate: Date
     let wouldWatchAgain: Bool
 
+    private static let dateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .medium
+        return formatter
+    }()
+
     var posterURL: URL? {
-        guard let posterPath else { return nil }
-        return URL(string: "https://image.tmdb.org/t/p/w342\(posterPath)")
+        .tmdbPoster(path: posterPath, width: 342)
+    }
+
+    var watchedDateText: String {
+        Self.dateFormatter.string(from: watchedDate)
     }
 }

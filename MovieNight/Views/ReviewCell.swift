@@ -8,12 +8,6 @@ final class ReviewCell: UICollectionViewCell {
 
     private let imageLoader: ImageLoading = KingfisherImageLoader()
 
-    private static let dateFormatter: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.dateStyle = .medium
-        return formatter
-    }()
-
     override func prepareForReuse() {
         super.prepareForReuse()
         imageLoader.cancelLoad(on: posterImageView)
@@ -21,7 +15,7 @@ final class ReviewCell: UICollectionViewCell {
 
     func configure(with review: Review) {
         titleLabel.text = review.movieTitle
-        detailLabel.text = "\(review.rating.emoji) · \(Self.dateFormatter.string(from: review.watchedDate))"
+        detailLabel.text = "\(review.rating.emoji) · \(review.watchedDateText)"
         imageLoader.load(review.posterURL, into: posterImageView)
     }
 }

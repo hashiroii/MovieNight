@@ -16,8 +16,7 @@ struct Movie: Decodable {
     }
 
     var posterURL: URL? {
-        guard let posterPath else { return nil }
-        return URL(string: "https://image.tmdb.org/t/p/w185\(posterPath)")
+        .tmdbPoster(path: posterPath, width: 185)
     }
 
     var year: String {

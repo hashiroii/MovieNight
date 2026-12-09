@@ -40,21 +40,10 @@ final class HomeViewController: UIViewController {
                     self?.movies = movies
                     self?.collectionView.reloadData()
                 case .failure(let error):
-                    self?.showError(error)
+                    self?.showLoadingError(error) { self?.loadPopular() }
                 }
             }
         }
-    }
-
-    private func showError(_ error: Error) {
-        let alert = UIAlertController(title: "Couldn't load movies",
-                                      message: error.localizedDescription,
-                                      preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
-        alert.addAction(UIAlertAction(title: "Retry", style: .default) { [weak self] _ in
-            self?.loadPopular()
-        })
-        present(alert, animated: true)
     }
 }
 

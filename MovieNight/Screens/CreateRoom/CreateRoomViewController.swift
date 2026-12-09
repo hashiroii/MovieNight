@@ -82,14 +82,14 @@ final class CreateRoomViewController: UIViewController {
     // MARK: - Helpers
 
     private var roomName: String {
-        (nameTextField.text ?? "").trimmingCharacters(in: .whitespaces)
+        (nameTextField.text ?? "").trimmed
     }
 
     /// "Magzhan, Aigerim" becomes ["Magzhan", "Aigerim"].
     private var guests: [String] {
         (guestsTextField.text ?? "")
             .split(separator: ",")
-            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .map { $0.trimmed }
             .filter { !$0.isEmpty }
     }
 

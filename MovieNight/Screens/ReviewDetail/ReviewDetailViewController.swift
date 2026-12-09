@@ -55,10 +55,8 @@ final class ReviewDetailViewController: UIViewController {
     // MARK: - Helpers
 
     private func metaText() -> String {
-        let formatter = DateFormatter()
-        formatter.dateStyle = .medium
         var parts = ["\(review.rating.emoji) \(review.rating.rawValue)/5",
-                     "Watched \(formatter.string(from: review.watchedDate))"]
+                     "Watched \(review.watchedDateText)"]
         if review.wouldWatchAgain {
             parts.append("Would watch again")
         }

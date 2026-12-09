@@ -66,7 +66,7 @@ final class EditProfileViewController: UIViewController {
     // MARK: - Helpers
 
     private func trimmed(_ textField: UITextField) -> String {
-        (textField.text ?? "").trimmingCharacters(in: .whitespaces)
+        (textField.text ?? "").trimmed
     }
 
     private func updateSaveButton() {
