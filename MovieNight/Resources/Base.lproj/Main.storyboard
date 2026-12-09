@@ -11,7 +11,7 @@
         <!--Tab Bar Controller-->
         <scene sceneID="tTS-01-001">
             <objects>
-                <tabBarController id="tBC-01-001" sceneMemberID="viewController">
+                <tabBarController id="tBC-01-001" customClass="MainTabBarController" customModule="MovieNight" customModuleProvider="target" sceneMemberID="viewController">
                     <tabBar key="tabBar" contentMode="scaleToFill" id="tBr-01-001">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="49"/>
                         <autoresizingMask key="autoresizingMask"/>
