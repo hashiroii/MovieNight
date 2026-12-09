@@ -15,6 +15,8 @@ final class ProfileViewController: UIViewController {
     private var reviews: [Review] = []
     private var profile = Profile.placeholder
 
+    // MARK: - Lifecycle
+
     override func viewDidLoad() {
         super.viewDidLoad()
         collectionView.dataSource = self
@@ -26,10 +28,14 @@ final class ProfileViewController: UIViewController {
         reload()
     }
 
+    // MARK: - Actions
+
     @IBAction private func editProfileTapped(_ sender: UIButton) {
         let modal = EditProfileViewController.makeModal(profile: profile, delegate: self)
         present(modal, animated: true)
     }
+
+    // MARK: - Data
 
     private func reload() {
         reviews = reviewStore.loadReviews()
@@ -57,6 +63,7 @@ final class ProfileViewController: UIViewController {
     }
 }
 
+// MARK: - UICollectionViewDataSource
 extension ProfileViewController: UICollectionViewDataSource {
 
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
@@ -70,6 +77,7 @@ extension ProfileViewController: UICollectionViewDataSource {
     }
 }
 
+// MARK: - UICollectionViewDelegate
 extension ProfileViewController: UICollectionViewDelegate {
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
@@ -82,6 +90,7 @@ extension ProfileViewController: UICollectionViewDelegate {
     }
 }
 
+// MARK: - EditProfileDelegate
 extension ProfileViewController: EditProfileDelegate {
 
     func editProfileViewController(_ controller: EditProfileViewController, didSave profile: Profile) {

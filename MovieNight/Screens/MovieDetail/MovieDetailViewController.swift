@@ -13,6 +13,8 @@ final class MovieDetailViewController: UIViewController {
     private let roomStore: RoomStoring = UserDefaultsRoomStore()
     private let reviewStore: ReviewStoring = UserDefaultsReviewStore()
     
+    // MARK: - Lifecycle
+
     init?(coder: NSCoder, movie: Movie) {
         self.movie = movie
         super.init(coder: coder)
@@ -32,6 +34,8 @@ final class MovieDetailViewController: UIViewController {
             show(review)
         }
     }
+
+    // MARK: - Actions
 
     @IBAction private func reviewButtonTapped(_ sender: UIButton) {
         let movie = movie
@@ -57,6 +61,7 @@ final class MovieDetailViewController: UIViewController {
     }
 }
 
+// MARK: - RoomCreationDelegate
 extension MovieDetailViewController: RoomCreationDelegate {
 
     func createRoomViewController(_ controller: CreateRoomViewController, didCreate room: Room) {

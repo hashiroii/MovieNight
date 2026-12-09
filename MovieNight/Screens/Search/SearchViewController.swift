@@ -25,6 +25,8 @@ final class SearchViewController: UIViewController {
     /// Set when a room is choosing a movie: tapping a movie gives it back instead of opening its page.
     private let onPick: ((Movie) -> Void)?
 
+    // MARK: - Lifecycle
+
     init?(coder: NSCoder, onPick: @escaping (Movie) -> Void) {
         self.onPick = onPick
         super.init(coder: coder)
@@ -51,6 +53,8 @@ final class SearchViewController: UIViewController {
         searchBar.delegate = self
         loadPopular()
     }
+
+    // MARK: - Data
 
     private func loadPopular() {
         sectionLabel.text = "POPULAR"
@@ -122,6 +126,7 @@ final class SearchViewController: UIViewController {
     }
 }
 
+// MARK: - UITableViewDataSource
 extension SearchViewController: UITableViewDataSource {
 
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -135,6 +140,7 @@ extension SearchViewController: UITableViewDataSource {
     }
 }
 
+// MARK: - UITableViewDelegate
 extension SearchViewController: UITableViewDelegate {
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
@@ -152,6 +158,7 @@ extension SearchViewController: UITableViewDelegate {
     }
 }
 
+// MARK: - UISearchBarDelegate
 extension SearchViewController: UISearchBarDelegate {
 
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {

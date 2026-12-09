@@ -15,6 +15,8 @@ final class EditProfileViewController: UIViewController {
     private let profile: Profile
     private weak var delegate: EditProfileDelegate?
 
+    // MARK: - Lifecycle
+
     init?(coder: NSCoder, profile: Profile, delegate: EditProfileDelegate) {
         self.profile = profile
         self.delegate = delegate
@@ -44,6 +46,8 @@ final class EditProfileViewController: UIViewController {
         updateSaveButton()
     }
 
+    // MARK: - Actions
+
     @IBAction private func cancelTapped(_ sender: UIBarButtonItem) {
         delegate?.editProfileViewControllerDidCancel(self)
     }
@@ -59,6 +63,8 @@ final class EditProfileViewController: UIViewController {
         updateSaveButton()
     }
 
+    // MARK: - Helpers
+
     private func trimmed(_ textField: UITextField) -> String {
         (textField.text ?? "").trimmingCharacters(in: .whitespaces)
     }
@@ -68,6 +74,7 @@ final class EditProfileViewController: UIViewController {
     }
 }
 
+// MARK: - UITextFieldDelegate
 extension EditProfileViewController: UITextFieldDelegate {
 
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {

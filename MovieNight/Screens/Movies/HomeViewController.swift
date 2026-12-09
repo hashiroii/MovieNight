@@ -11,6 +11,8 @@ final class HomeViewController: UIViewController {
     private let columns: CGFloat = 2
     private let spacing: CGFloat = 16
 
+    // MARK: - Lifecycle
+
     override func viewDidLoad() {
         super.viewDidLoad()
         collectionView.dataSource = self
@@ -18,11 +20,15 @@ final class HomeViewController: UIViewController {
         loadPopular()
     }
 
+    // MARK: - Actions
+
     @IBAction private func searchTapped(_ sender: UIBarButtonItem) {
         let storyboard = UIStoryboard(name: "Search", bundle: nil)
         let searchVC = storyboard.instantiateViewController(identifier: "SearchViewController")
         navigationController?.pushViewController(searchVC, animated: true)
     }
+
+    // MARK: - Data
 
     private func loadPopular() {
         loadingIndicator.startAnimating()
@@ -52,6 +58,7 @@ final class HomeViewController: UIViewController {
     }
 }
 
+// MARK: - UICollectionViewDataSource
 extension HomeViewController: UICollectionViewDataSource {
 
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
@@ -65,6 +72,7 @@ extension HomeViewController: UICollectionViewDataSource {
     }
 }
 
+// MARK: - UICollectionViewDelegate
 extension HomeViewController: UICollectionViewDelegate {
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
@@ -77,6 +85,7 @@ extension HomeViewController: UICollectionViewDelegate {
     }
 }
 
+// MARK: - UICollectionViewDelegateFlowLayout
 extension HomeViewController: UICollectionViewDelegateFlowLayout {
 
     func collectionView(_ collectionView: UICollectionView,

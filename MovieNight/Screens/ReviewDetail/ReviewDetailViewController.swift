@@ -11,6 +11,8 @@ final class ReviewDetailViewController: UIViewController {
     private let reviewStore: ReviewStoring = UserDefaultsReviewStore()
     private let imageLoader: ImageLoading = KingfisherImageLoader()
 
+    // MARK: - Lifecycle
+
     init?(coder: NSCoder, review: Review) {
         self.review = review
         super.init(coder: coder)
@@ -27,6 +29,8 @@ final class ReviewDetailViewController: UIViewController {
         reviewTextLabel.text = review.text.isEmpty ? "No written review." : review.text
         imageLoader.load(review.posterURL, into: posterImageView)
     }
+
+    // MARK: - Actions
 
     @IBAction private func shareTapped(_ sender: UIButton) {
         let message = "I rated \(review.movieTitle) \(review.rating.emoji) (\(review.rating.rawValue)/5)\n\(review.text)"
@@ -47,6 +51,8 @@ final class ReviewDetailViewController: UIViewController {
         })
         present(alert, animated: true)
     }
+
+    // MARK: - Helpers
 
     private func metaText() -> String {
         let formatter = DateFormatter()

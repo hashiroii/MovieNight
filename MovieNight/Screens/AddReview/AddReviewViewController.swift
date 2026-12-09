@@ -16,6 +16,8 @@ final class AddReviewViewController: UIViewController {
     private let movie: Movie
     private let imageLoader: ImageLoading = KingfisherImageLoader()
 
+    // MARK: - Lifecycle
+
     init?(coder: NSCoder, movie: Movie) {
         self.movie = movie
         super.init(coder: coder)
@@ -36,6 +38,8 @@ final class AddReviewViewController: UIViewController {
         datePicker.maximumDate = Date()
     }
 
+    // MARK: - Actions
+
     @IBAction private func cancelTapped(_ sender: UIButton) {
         dismiss(animated: true)
     }
@@ -54,6 +58,7 @@ final class AddReviewViewController: UIViewController {
     }
 }
 
+// MARK: - RatingViewDelegate
 extension AddReviewViewController: RatingViewDelegate {
 
     func ratingView(_ view: RatingView, didChange rating: Int) {
