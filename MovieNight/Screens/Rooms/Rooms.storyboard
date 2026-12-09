@@ -1,0 +1,723 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="rNC-01-001">
+  <device id="retina6_12" orientation="portrait" appearance="dark"/>
+  <dependencies>
+    <deployment identifier="iOS"/>
+    <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+    <capability name="Named colors" minToolsVersion="9.0"/>
+    <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+    <capability name="System colors in document resources" minToolsVersion="11.0"/>
+    <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+  </dependencies>
+  <scenes>
+    <!--Rooms Navigation Controller-->
+    <scene sceneID="rNS-01-001">
+      <objects>
+        <navigationController id="rNC-01-001" sceneMemberID="viewController">
+          <tabBarItem key="tabBarItem" title="Rooms" image="sparkles" catalog="system" id="rTI-01-001"/>
+          <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="rNB-01-001">
+            <rect key="frame" x="0.0" y="59" width="393" height="96"/>
+            <autoresizingMask key="autoresizingMask"/>
+          </navigationBar>
+          <connections>
+            <segue destination="rVC-01-001" kind="relationship" relationship="rootViewController" id="rRS-01-001"/>
+          </connections>
+        </navigationController>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="rF1-01-001" sceneMemberID="firstResponder"/>
+      </objects>
+      <point key="canvasLocation" x="-700" y="0.0"/>
+    </scene>
+    <!--Rooms-->
+    <scene sceneID="rSc-01-001">
+      <objects>
+        <viewController storyboardIdentifier="RoomsViewController" id="rVC-01-001" customClass="RoomsViewController" customModule="MovieNight" customModuleProvider="target" sceneMemberID="viewController">
+          <view key="view" contentMode="scaleToFill" id="rVw-01-001">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+              <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="84" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="rTV-01-001">
+                <rect key="frame" x="0.0" y="103" width="393" height="603"/>
+                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                <view key="tableHeaderView" contentMode="scaleToFill" id="rHV-01-001" userLabel="Header View">
+                  <rect key="frame" x="0.0" y="0.0" width="393" height="206"/>
+                  <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                  <subviews>
+                    <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rBn-01-001" userLabel="Banner View" customClass="GradientView" customModule="MovieNight" customModuleProvider="target">
+                      <rect key="frame" x="16" y="8" width="361" height="124"/>
+                      <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="rBS-01-001" userLabel="Banner Stack">
+                          <rect key="frame" x="28" y="34.666666666666671" width="313" height="55"/>
+                          <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Group Watch" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rBT-01-001" userLabel="Banner Title Label">
+                              <rect key="frame" x="0.0" y="0.0" width="313" height="33.666666666666664"/>
+                              <fontDescription key="fontDescription" type="system" pointSize="28"/>
+                              <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                              <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Create a room and pick a movie together" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rBU-01-001" userLabel="Banner Subtitle Label">
+                              <rect key="frame" x="0.0" y="39.666666666666671" width="313" height="15.333333333333336"/>
+                              <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                              <color key="textColor" white="1" alpha="0.84999999999999998" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                              <nil key="highlightedColor"/>
+                            </label>
+                          </subviews>
+                        </stackView>
+                      </subviews>
+                      <constraints>
+                        <constraint firstAttribute="height" constant="124" id="rBH-01-001"/>
+                        <constraint firstItem="rBS-01-001" firstAttribute="leading" secondItem="rBn-01-001" secondAttribute="leading" constant="28" id="rB1-01-001"/>
+                        <constraint firstAttribute="trailing" secondItem="rBS-01-001" secondAttribute="trailing" constant="20" id="rB2-01-001"/>
+                        <constraint firstItem="rBS-01-001" firstAttribute="centerY" secondItem="rBn-01-001" secondAttribute="centerY" id="rB3-01-001"/>
+                      </constraints>
+                      <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                          <integer key="value" value="22"/>
+                        </userDefinedRuntimeAttribute>
+                      </userDefinedRuntimeAttributes>
+                    </view>
+                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="rYS-01-001" userLabel="Your Rooms Stack">
+                      <rect key="frame" x="16" y="154" width="361" height="24"/>
+                      <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your Rooms" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rYL-01-001" userLabel="Your Rooms Label">
+                          <rect key="frame" x="0.0" y="0.0" width="300" height="24"/>
+                          <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
+                          <nil key="highlightedColor"/>
+                        </label>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="750" verticalHuggingPriority="251" horizontalCompressionResistancePriority="1000" text="0 active" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rAC-01-001" userLabel="Active Count Label">
+                          <rect key="frame" x="308" y="3" width="53" height="18"/>
+                          <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                          <color key="textColor" name="TextSecondary"/>
+                          <nil key="highlightedColor"/>
+                        </label>
+                      </subviews>
+                    </stackView>
+                  </subviews>
+                  <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                  <constraints>
+                    <constraint firstItem="rBn-01-001" firstAttribute="top" secondItem="rHV-01-001" secondAttribute="top" constant="8" id="rH1-01-001"/>
+                    <constraint firstItem="rBn-01-001" firstAttribute="leading" secondItem="rHV-01-001" secondAttribute="leading" constant="16" id="rH2-01-001"/>
+                    <constraint firstAttribute="trailing" secondItem="rBn-01-001" secondAttribute="trailing" constant="16" id="rH3-01-001"/>
+                    <constraint firstItem="rYS-01-001" firstAttribute="top" secondItem="rBn-01-001" secondAttribute="bottom" constant="22" id="rH4-01-001"/>
+                    <constraint firstItem="rYS-01-001" firstAttribute="leading" secondItem="rHV-01-001" secondAttribute="leading" constant="16" id="rH5-01-001"/>
+                    <constraint firstAttribute="trailing" secondItem="rYS-01-001" secondAttribute="trailing" constant="16" id="rH6-01-001"/>
+                  </constraints>
+                </view>
+                <view key="tableFooterView" contentMode="scaleToFill" id="rFV-01-001" userLabel="Hints View">
+                  <rect key="frame" x="0.0" y="390" width="393" height="130"/>
+                  <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                  <subviews>
+                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="rFS-01-001" userLabel="Hints Stack">
+                      <rect key="frame" x="16" y="20" width="361" height="80"/>
+                      <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="rF1-01-002" userLabel="Hint Row 1">
+                          <rect key="frame" x="0.0" y="0.0" width="361" height="18.666666666666668"/>
+                          <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="plus" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="rFI-01-001">
+                              <rect key="frame" x="0.0" y="1.6666666666666679" width="20" height="15.333333333333332"/>
+                              <color key="tintColor" name="TextSecondary"/>
+                              <constraints>
+                                <constraint firstAttribute="width" constant="20" id="rFW-01-001"/>
+                              </constraints>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Create a room for your movie night" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rFL-01-001">
+                              <rect key="frame" x="30" y="0.0" width="331" height="18.666666666666668"/>
+                              <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                              <color key="textColor" name="TextSecondary"/>
+                              <nil key="highlightedColor"/>
+                            </label>
+                          </subviews>
+                        </stackView>
+                        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="rF2-01-002" userLabel="Hint Row 2">
+                          <rect key="frame" x="0.0" y="30.666666666666664" width="361" height="18.666666666666664"/>
+                          <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="film" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="rFI-01-002">
+                              <rect key="frame" x="0.0" y="2" width="20" height="14.666666666666666"/>
+                              <color key="tintColor" name="TextSecondary"/>
+                              <constraints>
+                                <constraint firstAttribute="width" constant="20" id="rFW-01-002"/>
+                              </constraints>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Add a movie from its page with Add to Room" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rFL-01-002">
+                              <rect key="frame" x="30" y="0.0" width="331" height="18.666666666666668"/>
+                              <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                              <color key="textColor" name="TextSecondary"/>
+                              <nil key="highlightedColor"/>
+                            </label>
+                          </subviews>
+                        </stackView>
+                        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="rF3-01-002" userLabel="Hint Row 3">
+                          <rect key="frame" x="0.0" y="61.333333333333329" width="361" height="18.666666666666671"/>
+                          <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="envelope" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="rFI-01-003">
+                              <rect key="frame" x="0.0" y="2.6666666666666661" width="20" height="13.333333333333334"/>
+                              <color key="tintColor" name="TextSecondary"/>
+                              <constraints>
+                                <constraint firstAttribute="width" constant="20" id="rFW-01-003"/>
+                              </constraints>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Accept invitations from your friends" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rFL-01-003">
+                              <rect key="frame" x="30" y="0.0" width="331" height="18.666666666666668"/>
+                              <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                              <color key="textColor" name="TextSecondary"/>
+                              <nil key="highlightedColor"/>
+                            </label>
+                          </subviews>
+                        </stackView>
+                      </subviews>
+                    </stackView>
+                  </subviews>
+                  <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                  <constraints>
+                    <constraint firstItem="rFS-01-001" firstAttribute="top" secondItem="rFV-01-001" secondAttribute="top" constant="20" id="rFC-01-001"/>
+                    <constraint firstItem="rFS-01-001" firstAttribute="leading" secondItem="rFV-01-001" secondAttribute="leading" constant="16" id="rFC-01-002"/>
+                    <constraint firstAttribute="trailing" secondItem="rFS-01-001" secondAttribute="trailing" constant="16" id="rFC-01-003"/>
+                  </constraints>
+                </view>
+                <prototypes>
+                  <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="RoomCell" id="rCl-01-001" customClass="RoomCell" customModule="MovieNight" customModuleProvider="target">
+                    <rect key="frame" x="0.0" y="256" width="393" height="84"/>
+                    <autoresizingMask key="autoresizingMask"/>
+                    <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="rCl-01-001" id="rCV-01-001">
+                      <rect key="frame" x="0.0" y="0.0" width="393" height="84"/>
+                      <autoresizingMask key="autoresizingMask"/>
+                      <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rCd-01-001" userLabel="Card View">
+                          <rect key="frame" x="16" y="6" width="361" height="72"/>
+                          <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="rCS-01-001" userLabel="Row Stack">
+                              <rect key="frame" x="16" y="14" width="331" height="44"/>
+                              <subviews>
+                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="popcorn" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="rCI-01-001" userLabel="Icon Image View">
+                                  <rect key="frame" x="0.0" y="8" width="28" height="28"/>
+                                  <constraints>
+                                    <constraint firstAttribute="width" constant="28" id="rCW-01-001"/>
+                                    <constraint firstAttribute="height" constant="28" id="rCH-01-001"/>
+                                  </constraints>
+                                </imageView>
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="3" translatesAutoresizingMaskIntoConstraints="NO" id="rCT-01-001" userLabel="Text Stack">
+                                  <rect key="frame" x="40" y="2.6666666666666679" width="269" height="38.666666666666664"/>
+                                  <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Movie night" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rCN-01-001" userLabel="Title Label">
+                                      <rect key="frame" x="0.0" y="0.0" width="269" height="20.333333333333332"/>
+                                      <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                      <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="The Lighthouse · 11 Dec 2026" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rCD-01-001" userLabel="Detail Label">
+                                      <rect key="frame" x="0.0" y="23.333333333333332" width="269" height="15.333333333333334"/>
+                                      <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                      <color key="textColor" name="TextSecondary"/>
+                                      <nil key="highlightedColor"/>
+                                    </label>
+                                  </subviews>
+                                </stackView>
+                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="rCC-01-001" userLabel="Chevron Image View">
+                                  <rect key="frame" x="321" y="14" width="10" height="16.666666666666664"/>
+                                  <color key="tintColor" name="TextSecondary"/>
+                                  <constraints>
+                                    <constraint firstAttribute="width" constant="10" id="rCX-01-001"/>
+                                  </constraints>
+                                </imageView>
+                              </subviews>
+                            </stackView>
+                          </subviews>
+                          <color key="backgroundColor" name="Surface"/>
+                          <constraints>
+                            <constraint firstItem="rCS-01-001" firstAttribute="top" secondItem="rCd-01-001" secondAttribute="top" constant="14" id="rK1-01-002"/>
+                            <constraint firstAttribute="bottom" secondItem="rCS-01-001" secondAttribute="bottom" constant="14" id="rK2-01-002"/>
+                            <constraint firstItem="rCS-01-001" firstAttribute="leading" secondItem="rCd-01-001" secondAttribute="leading" constant="16" id="rK3-01-002"/>
+                            <constraint firstAttribute="trailing" secondItem="rCS-01-001" secondAttribute="trailing" constant="16" id="rK4-01-002"/>
+                          </constraints>
+                          <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                              <integer key="value" value="16"/>
+                            </userDefinedRuntimeAttribute>
+                          </userDefinedRuntimeAttributes>
+                        </view>
+                      </subviews>
+                      <constraints>
+                        <constraint firstItem="rCd-01-001" firstAttribute="top" secondItem="rCV-01-001" secondAttribute="top" constant="6" id="rC1-01-002"/>
+                        <constraint firstAttribute="bottom" secondItem="rCd-01-001" secondAttribute="bottom" priority="999" constant="6" id="rC2-01-002"/>
+                        <constraint firstItem="rCd-01-001" firstAttribute="leading" secondItem="rCV-01-001" secondAttribute="leading" constant="16" id="rC3-01-002"/>
+                        <constraint firstAttribute="trailing" secondItem="rCd-01-001" secondAttribute="trailing" constant="16" id="rC4-01-002"/>
+                      </constraints>
+                    </tableViewCellContentView>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <connections>
+                      <outlet property="detailLabel" destination="rCD-01-001" id="rO4-01-002"/>
+                      <outlet property="titleLabel" destination="rCN-01-001" id="rO5-01-002"/>
+                    </connections>
+                  </tableViewCell>
+                  <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="EmptyRoomsCell" id="rEC-01-001">
+                    <rect key="frame" x="0.0" y="340" width="393" height="50"/>
+                    <autoresizingMask key="autoresizingMask"/>
+                    <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="rEC-01-001" id="rEV-01-001">
+                      <rect key="frame" x="0.0" y="0.0" width="393" height="50"/>
+                      <autoresizingMask key="autoresizingMask"/>
+                      <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No rooms yet. Create one below or open a movie and tap Add to Room." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rEL-01-001" userLabel="Empty Label">
+                          <rect key="frame" x="16" y="8" width="361" height="34"/>
+                          <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                          <color key="textColor" name="TextSecondary"/>
+                          <nil key="highlightedColor"/>
+                        </label>
+                      </subviews>
+                      <constraints>
+                        <constraint firstItem="rEL-01-001" firstAttribute="top" secondItem="rEV-01-001" secondAttribute="top" constant="8" id="rE1-01-001"/>
+                        <constraint firstAttribute="bottom" secondItem="rEL-01-001" secondAttribute="bottom" priority="999" constant="8" id="rE2-01-001"/>
+                        <constraint firstItem="rEL-01-001" firstAttribute="leading" secondItem="rEV-01-001" secondAttribute="leading" constant="16" id="rE3-01-001"/>
+                        <constraint firstAttribute="trailing" secondItem="rEL-01-001" secondAttribute="trailing" constant="16" id="rE4-01-001"/>
+                      </constraints>
+                    </tableViewCellContentView>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                  </tableViewCell>
+                </prototypes>
+              </tableView>
+              <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rCB-01-001" userLabel="Create Room Button">
+                <rect key="frame" x="16" y="714" width="361" height="54"/>
+                <constraints>
+                  <constraint firstAttribute="height" constant="54" id="rCB-01-002"/>
+                </constraints>
+                <state key="normal" title="Button"/>
+                <buttonConfiguration key="configuration" style="filled" image="plus" catalog="system" title="Create Room" imagePadding="8" cornerStyle="capsule">
+                  <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="18"/>
+                </buttonConfiguration>
+                <connections>
+                  <action selector="createRoomTapped:" destination="rVC-01-001" eventType="touchUpInside" id="rCA-01-001"/>
+                </connections>
+              </button>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="rSA-01-002"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+              <constraint firstItem="rTV-01-001" firstAttribute="top" secondItem="rSA-01-002" secondAttribute="top" id="rK1-01-001"/>
+              <constraint firstItem="rTV-01-001" firstAttribute="leading" secondItem="rVw-01-001" secondAttribute="leading" id="rK2-01-001"/>
+              <constraint firstAttribute="trailing" secondItem="rTV-01-001" secondAttribute="trailing" id="rK3-01-001"/>
+              <constraint firstItem="rCB-01-001" firstAttribute="top" secondItem="rTV-01-001" secondAttribute="bottom" constant="8" id="rK4-01-001"/>
+              <constraint firstItem="rCB-01-001" firstAttribute="leading" secondItem="rSA-01-002" secondAttribute="leading" constant="16" id="rK5-01-001"/>
+              <constraint firstItem="rSA-01-002" firstAttribute="trailing" secondItem="rCB-01-001" secondAttribute="trailing" constant="16" id="rK6-01-001"/>
+              <constraint firstItem="rSA-01-002" firstAttribute="bottom" secondItem="rCB-01-001" secondAttribute="bottom" constant="8" id="rK7-01-001"/>
+            </constraints>
+          </view>
+          <navigationItem key="navigationItem" title="Rooms" largeTitleDisplayMode="never" id="rNI-01-001">
+            <barButtonItem key="leftBarButtonItem" image="envelope" catalog="system" id="rIB-01-001" userLabel="Invitations Button">
+              <connections>
+                <segue destination="iVC-01-001" kind="show" id="rIS-01-001"/>
+              </connections>
+            </barButtonItem>
+          </navigationItem>
+          <connections>
+            <outlet property="activeCountLabel" destination="rAC-01-001" id="rO1-01-001"/>
+            <outlet property="bannerTitleLabel" destination="rBT-01-001" id="rO2-01-001"/>
+            <outlet property="invitationsButton" destination="rIB-01-001" id="rO3-01-001"/>
+            <outlet property="tableView" destination="rTV-01-001" id="rO4-01-001"/>
+          </connections>
+        </viewController>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="rF2-01-001" sceneMemberID="firstResponder"/>
+      </objects>
+      <point key="canvasLocation" x="0.0" y="0.0"/>
+    </scene>
+    <!--Room Invitations-->
+    <scene sceneID="iSc-01-001">
+      <objects>
+        <viewController storyboardIdentifier="InvitationsViewController" id="iVC-01-001" customClass="InvitationsViewController" customModule="MovieNight" customModuleProvider="target" sceneMemberID="viewController">
+          <view key="view" contentMode="scaleToFill" id="iVw-01-001">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+              <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="150" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="iTV-01-001">
+                <rect key="frame" x="0.0" y="155" width="393" height="697"/>
+                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                <prototypes>
+                  <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="InvitationCell" id="iCl-01-001" customClass="InvitationCell" customModule="MovieNight" customModuleProvider="target">
+                    <rect key="frame" x="0.0" y="50" width="393" height="146"/>
+                    <autoresizingMask key="autoresizingMask"/>
+                    <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="iCl-01-001" id="iCV-01-001">
+                      <rect key="frame" x="0.0" y="0.0" width="393" height="146"/>
+                      <autoresizingMask key="autoresizingMask"/>
+                      <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="iCd-01-001" userLabel="Card View">
+                          <rect key="frame" x="16" y="6" width="361" height="134"/>
+                          <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="iVS-01-001" userLabel="Invitation Stack">
+                              <rect key="frame" x="16" y="16" width="329" height="102"/>
+                              <subviews>
+                                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="iTR-01-001" userLabel="Top Row Stack">
+                                  <rect key="frame" x="0.0" y="0.0" width="329" height="44"/>
+                                  <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="iAv-01-001" userLabel="Avatar View">
+                                      <rect key="frame" x="0.0" y="2" width="40" height="40"/>
+                                      <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="M" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iAL-01-001" userLabel="Avatar Label">
+                                          <rect key="frame" x="13" y="10" width="14" height="20.333333333333332"/>
+                                          <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                          <nil key="highlightedColor"/>
+                                        </label>
+                                      </subviews>
+                                      <color key="backgroundColor" name="SurfaceRaised"/>
+                                      <constraints>
+                                        <constraint firstAttribute="width" constant="40" id="iAW-01-001"/>
+                                        <constraint firstAttribute="height" constant="40" id="iAH-01-001"/>
+                                        <constraint firstItem="iAL-01-001" firstAttribute="centerX" secondItem="iAv-01-001" secondAttribute="centerX" id="iAX-01-001"/>
+                                        <constraint firstItem="iAL-01-001" firstAttribute="centerY" secondItem="iAv-01-001" secondAttribute="centerY" id="iAY-01-001"/>
+                                      </constraints>
+                                      <userDefinedRuntimeAttributes>
+                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                          <integer key="value" value="20"/>
+                                        </userDefinedRuntimeAttribute>
+                                      </userDefinedRuntimeAttributes>
+                                    </view>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="iTS-01-001" userLabel="Text Stack">
+                                      <rect key="frame" x="52" y="2.6666666666666679" width="277" height="38.666666666666664"/>
+                                      <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Room name" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iTL-01-001" userLabel="Title Label">
+                                          <rect key="frame" x="0.0" y="0.0" width="277" height="20.333333333333332"/>
+                                          <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                          <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Magzhan invited you" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iDL-01-001" userLabel="Detail Label">
+                                          <rect key="frame" x="0.0" y="22.333333333333332" width="277" height="16.333333333333332"/>
+                                          <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                          <color key="textColor" name="TextSecondary"/>
+                                          <nil key="highlightedColor"/>
+                                        </label>
+                                      </subviews>
+                                    </stackView>
+                                  </subviews>
+                                </stackView>
+                                <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="iBS-01-001" userLabel="Button Stack">
+                                  <rect key="frame" x="0.0" y="58" width="329" height="44"/>
+                                  <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="iDB-01-001" userLabel="Decline Button">
+                                      <rect key="frame" x="0.0" y="0.0" width="159.66666666666666" height="44"/>
+                                      <state key="normal" title="Button"/>
+                                      <buttonConfiguration key="configuration" style="filled" title="Decline" cornerStyle="large">
+                                        <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="17"/>
+                                        <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <color key="baseBackgroundColor" name="SurfaceRaised"/>
+                                      </buttonConfiguration>
+                                      <connections>
+                                        <action selector="declineTapped:" destination="iCl-01-001" eventType="touchUpInside" id="iDA-01-001"/>
+                                      </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="iAB-01-001" userLabel="Accept Button">
+                                      <rect key="frame" x="169.66666666666666" y="0.0" width="159.33333333333334" height="44"/>
+                                      <state key="normal" title="Button"/>
+                                      <buttonConfiguration key="configuration" style="filled" title="Accept" cornerStyle="large">
+                                        <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="17"/>
+                                      </buttonConfiguration>
+                                      <connections>
+                                        <action selector="acceptTapped:" destination="iCl-01-001" eventType="touchUpInside" id="iAA-01-001"/>
+                                      </connections>
+                                    </button>
+                                  </subviews>
+                                  <constraints>
+                                    <constraint firstAttribute="height" constant="44" id="iBH-01-001"/>
+                                  </constraints>
+                                </stackView>
+                              </subviews>
+                            </stackView>
+                          </subviews>
+                          <color key="backgroundColor" name="Surface"/>
+                          <constraints>
+                            <constraint firstItem="iVS-01-001" firstAttribute="top" secondItem="iCd-01-001" secondAttribute="top" constant="16" id="iK1-01-001"/>
+                            <constraint firstAttribute="bottom" secondItem="iVS-01-001" secondAttribute="bottom" constant="16" id="iK2-01-001"/>
+                            <constraint firstItem="iVS-01-001" firstAttribute="leading" secondItem="iCd-01-001" secondAttribute="leading" constant="16" id="iK3-01-001"/>
+                            <constraint firstAttribute="trailing" secondItem="iVS-01-001" secondAttribute="trailing" constant="16" id="iK4-01-001"/>
+                          </constraints>
+                          <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                              <integer key="value" value="18"/>
+                            </userDefinedRuntimeAttribute>
+                          </userDefinedRuntimeAttributes>
+                        </view>
+                      </subviews>
+                      <constraints>
+                        <constraint firstItem="iCd-01-001" firstAttribute="top" secondItem="iCV-01-001" secondAttribute="top" constant="6" id="iC1-01-001"/>
+                        <constraint firstAttribute="bottom" secondItem="iCd-01-001" secondAttribute="bottom" priority="999" constant="6" id="iC2-01-001"/>
+                        <constraint firstItem="iCd-01-001" firstAttribute="leading" secondItem="iCV-01-001" secondAttribute="leading" constant="16" id="iC3-01-001"/>
+                        <constraint firstAttribute="trailing" secondItem="iCd-01-001" secondAttribute="trailing" constant="16" id="iC4-01-001"/>
+                      </constraints>
+                    </tableViewCellContentView>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <connections>
+                      <outlet property="avatarLabel" destination="iAL-01-001" id="iO1-01-001"/>
+                      <outlet property="detailLabel" destination="iDL-01-001" id="iO2-01-001"/>
+                      <outlet property="titleLabel" destination="iTL-01-001" id="iO3-01-001"/>
+                    </connections>
+                  </tableViewCell>
+                </prototypes>
+              </tableView>
+              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No invitations right now" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iML-01-001" userLabel="Message Label">
+                <rect key="frame" x="32" y="493" width="329" height="20.333333333333314"/>
+                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                <color key="textColor" name="TextSecondary"/>
+                <nil key="highlightedColor"/>
+              </label>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="iSA-01-001"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+              <constraint firstItem="iTV-01-001" firstAttribute="top" secondItem="iSA-01-001" secondAttribute="top" id="iT1-01-001"/>
+              <constraint firstItem="iTV-01-001" firstAttribute="leading" secondItem="iVw-01-001" secondAttribute="leading" id="iT2-01-001"/>
+              <constraint firstAttribute="trailing" secondItem="iTV-01-001" secondAttribute="trailing" id="iT3-01-001"/>
+              <constraint firstAttribute="bottom" secondItem="iTV-01-001" secondAttribute="bottom" id="iT4-01-001"/>
+              <constraint firstItem="iML-01-001" firstAttribute="centerY" secondItem="iTV-01-001" secondAttribute="centerY" id="iT5-01-001"/>
+              <constraint firstItem="iML-01-001" firstAttribute="leading" secondItem="iSA-01-001" secondAttribute="leading" constant="32" id="iT6-01-001"/>
+              <constraint firstItem="iSA-01-001" firstAttribute="trailing" secondItem="iML-01-001" secondAttribute="trailing" constant="32" id="iT7-01-001"/>
+            </constraints>
+          </view>
+          <navigationItem key="navigationItem" title="Room Invitations" largeTitleDisplayMode="always" id="iNI-01-001"/>
+          <connections>
+            <outlet property="messageLabel" destination="iML-01-001" id="iO4-01-001"/>
+            <outlet property="tableView" destination="iTV-01-001" id="iO5-01-001"/>
+          </connections>
+        </viewController>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="iFR-01-001" sceneMemberID="firstResponder"/>
+      </objects>
+      <point key="canvasLocation" x="700" y="0.0"/>
+    </scene>
+    <!--Room Detail-->
+    <scene sceneID="dSc-01-001">
+      <objects>
+        <viewController storyboardIdentifier="RoomDetailViewController" id="dVC-01-001" customClass="RoomDetailViewController" customModule="MovieNight" customModuleProvider="target" sceneMemberID="viewController">
+          <view key="view" contentMode="scaleToFill" id="dVw-01-001">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+              <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dSV-01-001">
+                <rect key="frame" x="0.0" y="103" width="393" height="749"/>
+                <subviews>
+                  <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="dFS-01-001">
+                    <rect key="frame" x="0.0" y="0.0" width="300" height="40"/>
+                    <subviews>
+                      <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dBn-01-001" customClass="GradientView" customModule="MovieNight" customModuleProvider="target">
+                        <rect key="frame" x="0.0" y="0.0" width="361" height="100"/>
+                        <subviews>
+                          <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="dBS-01-001">
+                            <rect key="frame" x="0.0" y="0.0" width="300" height="40"/>
+                            <subviews>
+                              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Movie night" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dNL-01-001">
+                                <rect key="frame" x="0.0" y="0.0" width="300" height="20"/>
+                                <fontDescription key="fontDescription" type="system" weight="bold" pointSize="28"/>
+                                <nil key="highlightedColor"/>
+                              </label>
+                              <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="dDR-01-001">
+                                <rect key="frame" x="0.0" y="0.0" width="300" height="40"/>
+                                <subviews>
+                                  <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="calendar" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="dDI-01-001">
+                                    <rect key="frame" x="0.0" y="0.0" width="24" height="20"/>
+                                    <color key="tintColor" white="1" alpha="0.84999999999999998" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                      <constraint firstAttribute="width" constant="24" id="dDI-01-w001"/>
+                                    </constraints>
+                                  </imageView>
+                                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="11 Dec 2026 at 19:30" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dDL-01-001">
+                                    <rect key="frame" x="0.0" y="0.0" width="300" height="20"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <color key="textColor" white="1" alpha="0.84999999999999998" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <nil key="highlightedColor"/>
+                                  </label>
+                                </subviews>
+                              </stackView>
+                            </subviews>
+                          </stackView>
+                        </subviews>
+                        <constraints>
+                          <constraint firstItem="dBS-01-001" firstAttribute="top" secondItem="dBn-01-001" secondAttribute="top" constant="22" id="dBn-01-t001"/>
+                          <constraint firstAttribute="bottom" secondItem="dBS-01-001" secondAttribute="bottom" constant="22" id="dBn-01-b001"/>
+                          <constraint firstItem="dBS-01-001" firstAttribute="leading" secondItem="dBn-01-001" secondAttribute="leading" constant="26" id="dBn-01-l001"/>
+                          <constraint firstAttribute="trailing" secondItem="dBS-01-001" secondAttribute="trailing" constant="22" id="dBn-01-r001"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                          <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                            <integer key="value" value="22"/>
+                          </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                      </view>
+                      <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="dMS-01-001">
+                        <rect key="frame" x="0.0" y="0.0" width="300" height="40"/>
+                        <subviews>
+                          <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Movie" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dMH-01-001">
+                            <rect key="frame" x="0.0" y="0.0" width="300" height="20"/>
+                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                            <nil key="highlightedColor"/>
+                          </label>
+                          <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dMC-01-001">
+                            <rect key="frame" x="0.0" y="0.0" width="361" height="100"/>
+                            <subviews>
+                              <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="dMI-01-001">
+                                <rect key="frame" x="0.0" y="0.0" width="300" height="40"/>
+                                <subviews>
+                                  <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="dMR-01-001">
+                                    <rect key="frame" x="0.0" y="0.0" width="300" height="40"/>
+                                    <subviews>
+                                      <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="film" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="dMF-01-001">
+                                        <rect key="frame" x="0.0" y="0.0" width="24" height="20"/>
+                                        <color key="tintColor" name="AccentColor"/>
+                                        <constraints>
+                                          <constraint firstAttribute="width" constant="24" id="dMF-01-w001"/>
+                                        </constraints>
+                                      </imageView>
+                                      <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Movie not chosen yet" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dML-01-001">
+                                        <rect key="frame" x="0.0" y="0.0" width="300" height="20"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="highlightedColor"/>
+                                      </label>
+                                    </subviews>
+                                  </stackView>
+                                  <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dCB-01-001">
+                                    <rect key="frame" x="0.0" y="0.0" width="300" height="44"/>
+                                    <constraints>
+                                      <constraint firstAttribute="height" constant="44" id="dCB-01-h001"/>
+                                    </constraints>
+                                    <state key="normal" title="Button"/>
+                                    <buttonConfiguration key="configuration" style="filled" title="Choose a Movie" cornerStyle="large">
+                                      <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="17"/>
+                                    </buttonConfiguration>
+                                    <connections>
+                                      <action selector="chooseMovieTapped:" destination="dVC-01-001" eventType="touchUpInside" id="dCB-01-a001"/>
+                                    </connections>
+                                  </button>
+                                </subviews>
+                              </stackView>
+                            </subviews>
+                            <color key="backgroundColor" name="Surface"/>
+                            <constraints>
+                              <constraint firstItem="dMI-01-001" firstAttribute="top" secondItem="dMC-01-001" secondAttribute="top" constant="16" id="dMC-01-t001"/>
+                              <constraint firstAttribute="bottom" secondItem="dMI-01-001" secondAttribute="bottom" constant="16" id="dMC-01-b001"/>
+                              <constraint firstItem="dMI-01-001" firstAttribute="leading" secondItem="dMC-01-001" secondAttribute="leading" constant="20" id="dMC-01-l001"/>
+                              <constraint firstAttribute="trailing" secondItem="dMI-01-001" secondAttribute="trailing" constant="16" id="dMC-01-r001"/>
+                            </constraints>
+                            <userDefinedRuntimeAttributes>
+                              <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                <integer key="value" value="16"/>
+                              </userDefinedRuntimeAttribute>
+                            </userDefinedRuntimeAttributes>
+                          </view>
+                        </subviews>
+                      </stackView>
+                      <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="dGS-01-001">
+                        <rect key="frame" x="0.0" y="0.0" width="300" height="40"/>
+                        <subviews>
+                          <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Guests" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dGH-01-001">
+                            <rect key="frame" x="0.0" y="0.0" width="300" height="20"/>
+                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
+                            <nil key="highlightedColor"/>
+                          </label>
+                          <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dGC-01-001">
+                            <rect key="frame" x="0.0" y="0.0" width="361" height="100"/>
+                            <subviews>
+                              <stackView opaque="NO" contentMode="scaleToFill" alignment="firstBaseline" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="dGR-01-001">
+                                <rect key="frame" x="0.0" y="0.0" width="300" height="40"/>
+                                <subviews>
+                                  <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="person.2" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="dGI-01-001">
+                                    <rect key="frame" x="0.0" y="0.0" width="24" height="20"/>
+                                    <color key="tintColor" name="TextSecondary"/>
+                                    <constraints>
+                                      <constraint firstAttribute="width" constant="24" id="dGI-01-w001"/>
+                                    </constraints>
+                                  </imageView>
+                                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You (owner)" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dGL-01-001">
+                                    <rect key="frame" x="0.0" y="0.0" width="300" height="20"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <nil key="highlightedColor"/>
+                                  </label>
+                                </subviews>
+                              </stackView>
+                            </subviews>
+                            <color key="backgroundColor" name="Surface"/>
+                            <constraints>
+                              <constraint firstItem="dGR-01-001" firstAttribute="top" secondItem="dGC-01-001" secondAttribute="top" constant="16" id="dGC-01-t001"/>
+                              <constraint firstAttribute="bottom" secondItem="dGR-01-001" secondAttribute="bottom" constant="16" id="dGC-01-b001"/>
+                              <constraint firstItem="dGR-01-001" firstAttribute="leading" secondItem="dGC-01-001" secondAttribute="leading" constant="20" id="dGC-01-l001"/>
+                              <constraint firstAttribute="trailing" secondItem="dGR-01-001" secondAttribute="trailing" constant="16" id="dGC-01-r001"/>
+                            </constraints>
+                            <userDefinedRuntimeAttributes>
+                              <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                <integer key="value" value="16"/>
+                              </userDefinedRuntimeAttribute>
+                            </userDefinedRuntimeAttributes>
+                          </view>
+                        </subviews>
+                      </stackView>
+                      <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dXB-01-001">
+                        <rect key="frame" x="0.0" y="0.0" width="300" height="50"/>
+                        <constraints>
+                          <constraint firstAttribute="height" constant="50" id="dXB-01-h001"/>
+                        </constraints>
+                        <state key="normal" title="Button"/>
+                        <buttonConfiguration key="configuration" style="filled" title="Delete Room" cornerStyle="capsule">
+                          <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="17"/>
+                          <color key="baseForegroundColor" systemColor="systemRedColor"/>
+                          <color key="baseBackgroundColor" name="Surface"/>
+                        </buttonConfiguration>
+                        <connections>
+                          <action selector="deleteTapped:" destination="dVC-01-001" eventType="touchUpInside" id="dXB-01-a001"/>
+                        </connections>
+                      </button>
+                    </subviews>
+                  </stackView>
+                </subviews>
+                <constraints>
+                  <constraint firstItem="dFS-01-001" firstAttribute="top" secondItem="dCL-01-001" secondAttribute="top" constant="8" id="dS1-01-001"/>
+                  <constraint firstItem="dFS-01-001" firstAttribute="leading" secondItem="dCL-01-001" secondAttribute="leading" constant="16" id="dS2-01-001"/>
+                  <constraint firstItem="dCL-01-001" firstAttribute="trailing" secondItem="dFS-01-001" secondAttribute="trailing" constant="16" id="dS3-01-001"/>
+                  <constraint firstItem="dCL-01-001" firstAttribute="bottom" secondItem="dFS-01-001" secondAttribute="bottom" constant="24" id="dS4-01-001"/>
+                  <constraint firstItem="dFS-01-001" firstAttribute="width" secondItem="dFL-01-001" secondAttribute="width" constant="-32" id="dS5-01-001"/>
+                </constraints>
+                <viewLayoutGuide key="contentLayoutGuide" id="dCL-01-001"/>
+                <viewLayoutGuide key="frameLayoutGuide" id="dFL-01-001"/>
+              </scrollView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="dSA-01-001"/>
+            <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+              <constraint firstItem="dSV-01-001" firstAttribute="top" secondItem="dSA-01-001" secondAttribute="top" id="dK1-01-001"/>
+              <constraint firstItem="dSV-01-001" firstAttribute="leading" secondItem="dVw-01-001" secondAttribute="leading" id="dK2-01-001"/>
+              <constraint firstAttribute="trailing" secondItem="dSV-01-001" secondAttribute="trailing" id="dK3-01-001"/>
+              <constraint firstAttribute="bottom" secondItem="dSV-01-001" secondAttribute="bottom" id="dK4-01-001"/>
+            </constraints>
+          </view>
+          <navigationItem key="navigationItem" title="Room" largeTitleDisplayMode="never" id="dNI-01-001"/>
+          <connections>
+            <outlet property="chooseMovieButton" destination="dCB-01-001" id="dO1-01-001"/>
+            <outlet property="dateLabel" destination="dDL-01-001" id="dO2-01-001"/>
+            <outlet property="guestsLabel" destination="dGL-01-001" id="dO3-01-001"/>
+            <outlet property="movieLabel" destination="dML-01-001" id="dO4-01-001"/>
+            <outlet property="nameLabel" destination="dNL-01-001" id="dO5-01-001"/>
+          </connections>
+        </viewController>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="dFR-01-001" sceneMemberID="firstResponder"/>
+      </objects>
+      <point key="canvasLocation" x="0.0" y="900"/>
+    </scene>
+  </scenes>
+  <resources>
+    <image name="chevron.right" catalog="system" width="97" height="128"/>
+    <image name="calendar" catalog="system" width="118" height="128"/>
+    <image name="envelope" catalog="system" width="128" height="93"/>
+    <image name="film" catalog="system" width="128" height="93"/>
+    <image name="person.2" catalog="system" width="128" height="81"/>
+    <image name="plus" catalog="system" width="128" height="113"/>
+    <image name="popcorn" catalog="system" width="113" height="128"/>
+    <image name="sparkles" catalog="system" width="116" height="128"/>
+    <namedColor name="AccentColor">
+      <color red="1" green="0.21568627450980393" blue="0.37254901960784315" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    </namedColor>
+    <namedColor name="Surface">
+      <color red="0.10980392156862745" green="0.10980392156862745" blue="0.11764705882352941" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    </namedColor>
+    <namedColor name="SurfaceRaised">
+      <color red="0.17254901960784313" green="0.17254901960784313" blue="0.1803921568627451" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    </namedColor>
+    <namedColor name="TextSecondary">
+      <color red="0.55686274509803924" green="0.55686274509803924" blue="0.57647058823529407" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    </namedColor>
+    <systemColor name="systemRedColor">
+      <color red="1" green="0.23137254901960785" blue="0.18823529411764706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    </systemColor>
+    <systemColor name="systemBackgroundColor">
+      <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    </systemColor>
+  </resources>
+</document>

@@ -10,6 +10,7 @@ final class MovieDetailViewController: UIViewController {
     
     private let movie: Movie
     private let imageLoader: ImageLoading = KingfisherImageLoader()
+    private let roomStore: RoomStoring = UserDefaultsRoomStore()
     
     init?(coder: NSCoder, movie: Movie) {
         self.movie = movie
@@ -43,5 +44,32 @@ final class MovieDetailViewController: UIViewController {
     private func show(_ review: Review) {
         yourReviewLabel.text = "Your review: \(review.rating.emoji)"
         yourReviewLabel.isHidden = false
+    }
+
+    // MARK: - Actions
+
+    @IBAction private func addToRoomTapped(_ sender: UIButton) {
+        let modal = CreateRoomViewController.makeModal(movieTitle: movie.title, delegate: self)
+        present(modal, animated: true)
+    }
+}
+
+// MARK: - RoomCreationDelegate
+
+extension MovieDetailViewController: RoomCreationDelegate {
+
+    func createRoomViewController(_ controller: CreateRoomViewController, didCreate room: Room) {
+        roomStore.add(room)
+        dismiss(animated: true) { [weak self] in
+            self?.showRoomCreated(room)
+        }
+    }
+
+    private func showRoomCreated(_ room: Room) {
+        let alert = UIAlertController(title: "Room created",
+                                      message: "\"\(room.name)\" is waiting for you in the Rooms tab.",
+                                      preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        present(alert, animated: true)
     }
 }
