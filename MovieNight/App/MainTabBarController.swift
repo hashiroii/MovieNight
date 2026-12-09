@@ -1,32 +1,37 @@
 import UIKit
 
-/// The root of the app. It covers the tabs with the logo intro once, on launch.
 final class MainTabBarController: UITabBarController {
 
-    private var splashView: SplashView?
+    private var splash: SplashViewController?
 
     // MARK: - Lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        let splash = SplashView(frame: view.bounds)
-        splash.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        view.addSubview(splash)
-        splashView = splash
+        let splash = UIStoryboard(name: "Splash", bundle: nil)
+            .instantiateViewController(identifier: "SplashViewController") as SplashViewController
+        addChild(splash)
+        splash.view.frame = view.bounds
+        splash.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.addSubview(splash.view)
+        splash.didMove(toParent: self)
+        self.splash = splash
     }
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        // The first tab's screen is added after viewDidLoad, so keep the splash on top of it.
-        if let splashView {
-            view.bringSubviewToFront(splashView)
+        if let splash {
+            view.bringSubviewToFront(splash.view)
         }
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
-        splashView?.play { [weak self] in
-            self?.splashView = nil
+        splash?.play { [weak self] in
+            self?.splash?.willMove(toParent: nil)
+            self?.splash?.view.removeFromSuperview()
+            self?.splash?.removeFromParent()
+            self?.splash = nil
         }
     }
 }
