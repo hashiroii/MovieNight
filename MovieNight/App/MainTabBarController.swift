@@ -10,11 +10,11 @@ final class MainTabBarController: UITabBarController {
         super.viewDidLoad()
         let splash = UIStoryboard(name: "Splash", bundle: nil)
             .instantiateViewController(identifier: "SplashViewController") as SplashViewController
-        addChild(splash)
+        // Only the splash view goes on top: a child view controller of a tab bar
+        // controller gets its own (empty) slot in the tab bar.
         splash.view.frame = view.bounds
         splash.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         view.addSubview(splash.view)
-        splash.didMove(toParent: self)
         self.splash = splash
     }
 
@@ -28,9 +28,7 @@ final class MainTabBarController: UITabBarController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         splash?.play { [weak self] in
-            self?.splash?.willMove(toParent: nil)
             self?.splash?.view.removeFromSuperview()
-            self?.splash?.removeFromParent()
             self?.splash = nil
         }
     }
