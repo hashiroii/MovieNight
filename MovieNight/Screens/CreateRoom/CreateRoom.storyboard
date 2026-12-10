@@ -168,21 +168,21 @@
                             <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
                             <nil key="highlightedColor"/>
                           </label>
-                          <textField clipsSubviews="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Magzhan, Aigerim" textAlignment="natural" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="cGF-01-001" customClass="PaddedTextField" customModule="MovieNight" customModuleProvider="target">
+                          <textField clipsSubviews="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="@magzhan, @aigerim" textAlignment="natural" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="cGF-01-001" customClass="PaddedTextField" customModule="MovieNight" customModuleProvider="target">
                             <rect key="frame" x="0.0" y="0.0" width="361" height="50"/>
                             <color key="backgroundColor" name="Surface"/>
                             <constraints>
                               <constraint firstAttribute="height" constant="50" id="cGF-01-h001"/>
                             </constraints>
                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                            <textInputTraits key="textInputTraits" autocapitalizationType="words" returnKeyType="done"/>
+                            <textInputTraits key="textInputTraits" autocapitalizationType="none" autocorrectionType="no" keyboardType="twitter" returnKeyType="done"/>
                             <userDefinedRuntimeAttributes>
                               <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
                                 <integer key="value" value="12"/>
                               </userDefinedRuntimeAttribute>
                             </userDefinedRuntimeAttributes>
                           </textField>
-                          <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Separate names with commas" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cHT-01-001">
+                          <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Their @usernames, separated by commas" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cHT-01-001">
                             <rect key="frame" x="0.0" y="0.0" width="300" height="20"/>
                             <fontDescription key="fontDescription" type="system" pointSize="13"/>
                             <color key="textColor" name="TextSecondary"/>

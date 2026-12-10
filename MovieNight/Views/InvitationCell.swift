@@ -18,7 +18,8 @@ final class InvitationCell: UITableViewCell {
     func configure(with invitation: Invitation,
                    onAccept: @escaping () -> Void,
                    onDecline: @escaping () -> Void) {
-        avatarLabel.text = String(invitation.host.prefix(1))
+        // "@magzhan" shows "M", not "@".
+        avatarLabel.text = invitation.host.drop { $0 == "@" }.prefix(1).uppercased()
         titleLabel.text = invitation.roomName
         detailLabel.text = invitation.detailText
         self.onAccept = onAccept

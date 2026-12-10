@@ -44,6 +44,23 @@ final class RoomDetailViewController: UIViewController {
         navigationController?.pushViewController(picker, animated: true)
     }
 
+    @IBAction private func addGuestTapped(_ sender: UIButton) {
+        let alert = UIAlertController(title: "Add Guest",
+                                      message: "Type their @username",
+                                      preferredStyle: .alert)
+        alert.addTextField { textField in
+            textField.placeholder = "@username"
+            textField.autocapitalizationType = .none
+            textField.autocorrectionType = .no
+            textField.keyboardType = .twitter
+        }
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alert.addAction(UIAlertAction(title: "Add", style: .default) { [weak self, weak alert] _ in
+            self?.addGuest(alert?.textFields?.first?.text ?? "")
+        })
+        present(alert, animated: true)
+    }
+
     @IBAction private func deleteTapped(_ sender: UIButton) {
         let alert = UIAlertController(title: "Delete \"\(room.name)\"?",
                                       message: "The room will be removed from this iPhone.",
@@ -62,6 +79,20 @@ final class RoomDetailViewController: UIViewController {
         roomStore.update(room)
         render()
         navigationController?.popToViewController(self, animated: true)
+    }
+
+    private func addGuest(_ text: String) {
+        guard let username = Username(text) else {
+            showMessage(title: "Can't add \"\(text.trimmed)\"", message: Username.rule)
+            return
+        }
+        guard !room.hasGuest(username) else {
+            showMessage(title: "\(username.handle) is already in this room", message: nil)
+            return
+        }
+        room = room.withGuest(username)
+        roomStore.update(room)
+        render()
     }
 
     private func deleteRoom() {

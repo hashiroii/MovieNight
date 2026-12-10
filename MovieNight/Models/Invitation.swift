@@ -22,9 +22,9 @@ extension Invitation {
     static func samples(now: Date = Date()) -> [Invitation] {
         let day: TimeInterval = 24 * 60 * 60
         return [
-            Invitation(id: UUID(), roomName: "Friday Horror Night", host: "Magzhan",
+            Invitation(id: UUID(), roomName: "Friday Horror Night", host: "@magzhan",
                        movieTitle: "The Lighthouse", date: now.addingTimeInterval(2 * day)),
-            Invitation(id: UUID(), roomName: "Weekend Marathon", host: "Aigerim",
+            Invitation(id: UUID(), roomName: "Weekend Marathon", host: "@aigerim",
                        movieTitle: nil, date: now.addingTimeInterval(4 * day))
         ]
     }

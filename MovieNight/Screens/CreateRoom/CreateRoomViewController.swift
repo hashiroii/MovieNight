@@ -70,8 +70,14 @@ final class CreateRoomViewController: UIViewController {
     /// Both the Create button in the bar and the big button at the bottom call this.
     @IBAction private func createTapped(_ sender: Any) {
         guard !roomName.isEmpty else { return }
+        let wrongGuests = guestEntries.filter { Username($0) == nil }
+        guard wrongGuests.isEmpty else {
+            showMessage(title: "Check the guests: " + wrongGuests.joined(separator: ", "),
+                        message: Username.rule)
+            return
+        }
         let room = Room(id: UUID(), name: roomName, movieTitle: movieTitle,
-                        date: datePicker.date, guests: guests)
+                        date: datePicker.date, guests: guestHandles)
         delegate?.createRoomViewController(self, didCreate: room)
     }
 
@@ -85,12 +91,21 @@ final class CreateRoomViewController: UIViewController {
         (nameTextField.text ?? "").trimmed
     }
 
-    /// "Magzhan, Aigerim" becomes ["Magzhan", "Aigerim"].
-    private var guests: [String] {
+    /// What was typed, split by commas: "@magzhan, aigerim" becomes ["@magzhan", "aigerim"].
+    private var guestEntries: [String] {
         (guestsTextField.text ?? "")
             .split(separator: ",")
             .map { $0.trimmed }
             .filter { !$0.isEmpty }
+    }
+
+    /// The same guests as @usernames, each one only once: ["@magzhan", "@aigerim"].
+    private var guestHandles: [String] {
+        var handles: [String] = []
+        for username in guestEntries.compactMap(Username.init) where !handles.contains(username.handle) {
+            handles.append(username.handle)
+        }
+        return handles
     }
 
     private func updateCreateButtons() {

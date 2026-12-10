@@ -607,30 +607,48 @@
                           <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dGC-01-001">
                             <rect key="frame" x="0.0" y="0.0" width="361" height="100"/>
                             <subviews>
-                              <stackView opaque="NO" contentMode="scaleToFill" alignment="firstBaseline" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="dGR-01-001">
-                                <rect key="frame" x="0.0" y="0.0" width="300" height="40"/>
+                              <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="dGV-01-001">
+                                <rect key="frame" x="0.0" y="0.0" width="300" height="98"/>
                                 <subviews>
-                                  <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="person.2" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="dGI-01-001">
-                                    <rect key="frame" x="0.0" y="0.0" width="24" height="20"/>
-                                    <color key="tintColor" name="TextSecondary"/>
+                                  <stackView opaque="NO" contentMode="scaleToFill" alignment="firstBaseline" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="dGR-01-001">
+                                    <rect key="frame" x="0.0" y="0.0" width="300" height="40"/>
+                                    <subviews>
+                                      <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="person.2" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="dGI-01-001">
+                                        <rect key="frame" x="0.0" y="0.0" width="24" height="20"/>
+                                        <color key="tintColor" name="TextSecondary"/>
+                                        <constraints>
+                                          <constraint firstAttribute="width" constant="24" id="dGI-01-w001"/>
+                                        </constraints>
+                                      </imageView>
+                                      <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You (owner)" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dGL-01-001">
+                                        <rect key="frame" x="0.0" y="0.0" width="300" height="20"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <nil key="highlightedColor"/>
+                                      </label>
+                                    </subviews>
+                                  </stackView>
+                                  <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dAB-01-001">
+                                    <rect key="frame" x="0.0" y="0.0" width="300" height="44"/>
                                     <constraints>
-                                      <constraint firstAttribute="width" constant="24" id="dGI-01-w001"/>
+                                      <constraint firstAttribute="height" constant="44" id="dAB-01-h001"/>
                                     </constraints>
-                                  </imageView>
-                                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You (owner)" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dGL-01-001">
-                                    <rect key="frame" x="0.0" y="0.0" width="300" height="20"/>
-                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
-                                    <nil key="highlightedColor"/>
-                                  </label>
+                                    <state key="normal" title="Button"/>
+                                    <buttonConfiguration key="configuration" style="tinted" image="person.badge.plus" catalog="system" title="Add Guest by @username" imagePadding="8" cornerStyle="large">
+                                      <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="17"/>
+                                    </buttonConfiguration>
+                                    <connections>
+                                      <action selector="addGuestTapped:" destination="dVC-01-001" eventType="touchUpInside" id="dAB-01-a001"/>
+                                    </connections>
+                                  </button>
                                 </subviews>
                               </stackView>
                             </subviews>
                             <color key="backgroundColor" name="Surface"/>
                             <constraints>
-                              <constraint firstItem="dGR-01-001" firstAttribute="top" secondItem="dGC-01-001" secondAttribute="top" constant="16" id="dGC-01-t001"/>
-                              <constraint firstAttribute="bottom" secondItem="dGR-01-001" secondAttribute="bottom" constant="16" id="dGC-01-b001"/>
-                              <constraint firstItem="dGR-01-001" firstAttribute="leading" secondItem="dGC-01-001" secondAttribute="leading" constant="20" id="dGC-01-l001"/>
-                              <constraint firstAttribute="trailing" secondItem="dGR-01-001" secondAttribute="trailing" constant="16" id="dGC-01-r001"/>
+                              <constraint firstItem="dGV-01-001" firstAttribute="top" secondItem="dGC-01-001" secondAttribute="top" constant="16" id="dGC-01-t001"/>
+                              <constraint firstAttribute="bottom" secondItem="dGV-01-001" secondAttribute="bottom" constant="16" id="dGC-01-b001"/>
+                              <constraint firstItem="dGV-01-001" firstAttribute="leading" secondItem="dGC-01-001" secondAttribute="leading" constant="20" id="dGC-01-l001"/>
+                              <constraint firstAttribute="trailing" secondItem="dGV-01-001" secondAttribute="trailing" constant="16" id="dGC-01-r001"/>
                             </constraints>
                             <userDefinedRuntimeAttributes>
                               <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
@@ -698,6 +716,7 @@
     <image name="envelope" catalog="system" width="128" height="93"/>
     <image name="film" catalog="system" width="128" height="93"/>
     <image name="person.2" catalog="system" width="128" height="81"/>
+    <image name="person.badge.plus" catalog="system" width="128" height="124"/>
     <image name="plus" catalog="system" width="128" height="113"/>
     <image name="popcorn" catalog="system" width="113" height="128"/>
     <image name="sparkles" catalog="system" width="116" height="128"/>
